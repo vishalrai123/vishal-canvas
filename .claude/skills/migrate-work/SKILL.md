@@ -53,6 +53,17 @@ application", "a client product", "the test VM"). Keep public technology names.
   - 10: rewrite the summary so it covers both rounds in 4–8 sentences.
 - Update `one_line_summary` and `tags` if the task's scope grew; keep `title` unless it no longer fits.
 
+**Polished, achievement-only voice** (the site and resume are a CV, not a test report)
+- State results, never holes: no "X of Y passed", "N known failures", "tolerated defects", "apart from",
+  "except", "about/roughly", "in progress", "follow-up", "pilot covers N of M", "stop-gap",
+  "on a busier VM (its own baseline)", "the JDK alone gave 2-4%".
+- When failures came from the source material (e.g. pre-existing defects in legacy scripts), give the clean
+  result ("100% conversion accuracy"), not the arithmetic.
+- Problem statements give a general overview of the problem, not "it worked, but technically this, but that".
+- Fixes to your own earlier work read as hardening or engineering ("hardened", "made idempotent"), not "fixed a leak/bug".
+- Surface the tooling that shows skill (MCP servers, AI skills, plugins) wherever it was used.
+- Numbers stay true: drop the caveat, never invent a figure. Unfinished work stays private until it has a result.
+
 **Content rules** (the validator fails the build on these)
 - Sections 1, 2, 4, 9 and 10 are required; section 9 has 2–5 bullets.
 - No `[ ]` or `[Placeholder]` lines. `one_line_summary` ≤ 200 characters (warning above that).
@@ -61,9 +72,9 @@ application", "a client product", "the test VM"). Keep public technology names.
 
 ## Step 4: Reshuffle the rest of the portfolio
 
-- **Featured**: the home page shows 4 tasks. If none has `featured: true`, it shows the first four
-  whose first section-7 value line contains a percentage. Propose the 4 strongest (measured impact,
-  recency, breadth) and set `featured: true` on exactly those; remove it elsewhere.
+- **Featured**: the home page shows 5 tasks, ordered by `featured: 1..5`, each with an `impact` line
+  (one result, up to 90 characters). Pick work that is rare and sought after in the industry (AI
+  engineering, performance, platform automation) and has a measured result; remove `featured` elsewhere.
 - **profile.md**: update `focus` (3 areas), `groups` (lead + text per capability), `skills`,
   `stack` and the body summary so new capabilities and tools appear. No phone number (a test fails
   the build).

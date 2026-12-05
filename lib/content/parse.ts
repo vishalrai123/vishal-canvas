@@ -34,7 +34,10 @@ const FrontMatter = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/).optional(),
   // a missing status means published; write `status: draft` to hide a task
   status: z.enum(["draft", "published"]).default("published"),
-  featured: z.boolean().default(false),
+  // true, or a number giving the home-page order
+  featured: z.union([z.boolean(), z.number().int().positive()]).default(false),
+  // one short result line for the home page; falls back to the first value line
+  impact: z.string().max(90).optional(),
   organization: z.string().optional(),
   confidential: z.boolean().default(false),
   links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
@@ -142,7 +145,9 @@ export function parseTask(raw: string, file: string): Parsed {
       role: f.role,
       oneLineSummary: f.one_line_summary,
       status: f.status,
-      featured: f.featured,
+      featured: f.featured !== false,
+      featuredRank: typeof f.featured === "number" ? f.featured : 99,
+      impact: f.impact,
       organization: f.organization,
       confidential: f.confidential,
       links: f.links,

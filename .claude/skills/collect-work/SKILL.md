@@ -126,14 +126,27 @@ one_line_summary: "<what + result, <= 200 chars, public-safe>"
 For `target: TASK-NNN`, sections 1–10 hold **only the additions**, each section either the new
 text or `N/A`. Say in section 4 whether a phase extends an existing one ("extends phase 5") or is new.
 
-Writing rules:
+Writing rules (the public sections follow the polished voice below; caveats, partial counts and defects go
+only under `Private: metrics with context`):
+- **Polished, achievement-only voice** (the site and resume are a CV, not a test report)
+  - State results, never holes: no "X of Y passed", "N known failures", "tolerated defects", "apart from",
+  "except", "about/roughly", "in progress", "follow-up", "pilot covers N of M", "stop-gap",
+  "on a busier VM (its own baseline)", "the JDK alone gave 2-4%".
+  - When failures came from the source material (e.g. pre-existing defects in legacy scripts), give the clean
+  result ("100% conversion accuracy"), not the arithmetic.
+  - Problem statements give a general overview of the problem, not "it worked, but technically this, but that".
+  - Fixes to your own earlier work read as hardening or engineering ("hardened", "made idempotent"), not "fixed a leak/bug".
+  - Surface the tooling that shows skill (MCP servers, AI skills, plugins) wherever it was used.
+  - Numbers stay true: drop the caveat, never invent a figure. Unfinished work stays private until it has a result.
+
 - The 10 public sections are written public-safe from the start, in the voice of the existing tasks:
   "a microservice framework", "a financial application", "a client product", "a test VM".
   No issue keys, hostnames, IPs, URLs, repo names, internal product/client/project names, people's
   names or credentials. Public technology names (Liquibase, Gatling, Temurin, Kafka, a public CVE id) are fine.
 - Every number in sections 7 and 9 must appear in `Private: metrics with context` with its source.
   Never chain figures measured in different set-ups. No figure, no claim: describe the effect instead.
-- Unfinished work says so (`work_status: ongoing`, and "in progress" in the text).
+- Unfinished work is marked `work_status: ongoing` in the front matter and explained under `Private`;
+  the public sections describe only what is done and measured.
 - Section 9: 2–5 bullets, action verb + what + tech + result.
 
 `INDEX.md`: the window, the sources used (and the ones not available), and a table

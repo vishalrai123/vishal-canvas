@@ -36,7 +36,7 @@ The organization's microservice application, together with its backing stores, m
 3. **Sub-task C: Ingress, certificates and domains** — Deployed current releases of the NGINX ingress controller, cert-manager and AWS load balancers, with DNS automation. Mapped separate domains and child domains for the application, operations and authentication endpoints, with automatic certificate issuance.
 4. **Sub-task D: High availability and rollouts** — Configured replicated workloads and wrote a replica and HA test strategy, so replica counts are honoured cleanly on restarts and rollouts, with testing planned at pod level within the existing cluster capacity.
 5. **Sub-task E: Logging and namespace segregation** — Implemented industry-standard log rotation and routing, with size-capped file logs and structured logs shipped to the logging stack. Segregated the platform into separate namespaces for the application, shared backing stores and operations tooling, with fully qualified names for cross-namespace communication.
-6. **Sub-task F: Remote applications and resource report** — Deployed two remote applications, an AI service and an assistant application, including their frontends and their connections to shared stores and monitoring. Wrote a pod resource usage report covering about 30 pods that identifies pods with no resource limits, which are evicted first under pressure, and supports right-sizing and cost savings.
+6. **Sub-task F: Remote applications and resource report** — Deployed two remote applications, an AI service and an assistant application, including their frontends and their connections to shared stores and monitoring. Wrote a cluster-wide pod resource usage report that identifies pods with no resource limits, which are evicted first under pressure, and supports right-sizing and cost savings.
 
 ## 5. Tools & Technologies
 
@@ -61,7 +61,7 @@ The organization's microservice application, together with its backing stores, m
 - Domain-based access for application, operations and authentication endpoints with automated certificates.
 - Replicated, restart-safe workloads and rotated, centrally routed logs.
 - Three-way namespace separation and two remote applications running with their frontends.
-- A pod resource usage report covering about 30 pods.
+- A cluster-wide pod resource usage report.
 
 **Value delivered:**
 
@@ -84,8 +84,8 @@ The organization's microservice application, together with its backing stores, m
 - Deployed a microservice application on Amazon EKS from cluster creation onward, with Helm charts for every workload and manifests maintained across Minikube (DEV, SIT) and EKS (UAT, PROD).
 - Implemented domain and child-domain routing for application, operations and authentication endpoints using the NGINX ingress controller, cert-manager and AWS load balancers.
 - Designed HA replica handling, log rotation and routing, and namespace segregation for the platform, and deployed two remote applications with frontends, shared stores and monitoring.
-- Produced a resource usage report covering about 30 pods, identifying pods without limits at eviction risk and supporting right-sizing and cost savings.
+- Produced a cluster-wide resource usage report, identifying pods without limits at eviction risk and supporting right-sizing and cost savings.
 
 ## 10. Full Task Summary
 
-I deployed the organization's microservice application to Amazon EKS, starting from the basics of cluster creation and setup and building Helm charts for every workload, with Kubernetes manifests maintained across Minikube for DEV and SIT and EKS for UAT and PROD. I used current releases of the NGINX ingress controller, cert-manager and AWS load balancers to provide domain and child-domain access for the application, operations and authentication endpoints, and set up replicated workloads that honour their replica counts cleanly through restarts, with proper log rotation and routing and namespace segregation. I also deployed two remote applications with their frontends, connected to shared stores and monitoring, and wrote a pod resource usage report covering about 30 pods that flags pods without limits as first to be evicted and supports right-sizing and cost savings.
+I deployed the organization's microservice application to Amazon EKS, starting from the basics of cluster creation and setup and building Helm charts for every workload, with Kubernetes manifests maintained across Minikube for DEV and SIT and EKS for UAT and PROD. I used current releases of the NGINX ingress controller, cert-manager and AWS load balancers to provide domain and child-domain access for the application, operations and authentication endpoints, and set up replicated workloads that honour their replica counts cleanly through restarts, with proper log rotation and routing and namespace segregation. I also deployed two remote applications with their frontends, connected to shared stores and monitoring, and wrote a cluster-wide pod resource usage report that flags pods without limits as first to be evicted and supports right-sizing and cost savings.

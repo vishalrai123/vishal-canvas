@@ -10,7 +10,7 @@ Live site: https://vishalrai123.github.io/vishal-canvas/
 2. Fill the front matter and all ten sections, keeping the headings exactly as in the template.
 3. `git add tasks && git commit && git push`. The workflow validates the file, rebuilds and redeploys. The new project appears in the project explorer, the command palette, the skills counts and the sitemap, with its own case-study page, and no code change.
 
-Only files named `TASK-NNN_*.md` are read. Front matter keys: `task_id`, `title`, `category`, `tags`, `role`, `one_line_summary` (required). Optional: `slug`, `status` (`draft` hides a task; missing means published), `featured`, `organization`, `confidential`, `links`, `cover`. A `period` key is accepted and ignored.
+Only files named `TASK-NNN_*.md` are read. Front matter keys: `task_id`, `title`, `category`, `tags`, `role`, `one_line_summary` (required). Optional: `slug`, `status` (`draft` hides a task; missing means published), `featured` (`true`, or 1, 2, 3... for the home-page order), `impact` (one result line of up to 90 characters for the home page), `organization`, `confidential`, `links`, `cover`. A `period` key is accepted and ignored.
 
 Write tasks as if a former employer will read them: no internal hostnames, credentials, customer, product or project names. Everything published is public.
 

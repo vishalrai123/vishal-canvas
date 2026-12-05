@@ -11,6 +11,9 @@ export interface Task {
     oneLineSummary: string;
     status: "draft" | "published";
     featured: boolean;
+    // home-page order among featured tasks (lower first); a plain `featured: true` sorts last
+    featuredRank: number;
+    impact?: string;
     organization?: string;
     confidential: boolean;
     links: { label: string; url: string }[];
@@ -45,6 +48,7 @@ export interface Profile {
   period: string;
   focus: { name: string; text: string }[];
   groups: { name: string; items: { lead: string; text: string }[] }[];
+  core: { name: string; proof: string }[];
   skills: { area: string; items: string[] }[];
   education: { school: string; degree: string; period: string }[];
   languages: { name: string; level: string }[];
