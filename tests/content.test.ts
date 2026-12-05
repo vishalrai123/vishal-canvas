@@ -17,9 +17,9 @@ const ok = FM() + "# T\n\n" + body();
 
 describe("real task files", () => {
   const { tasks, errors } = loadAll();
-  it("all 21 load with zero errors", () => {
+  it("every task file loads with zero errors", () => {
     expect(errors).toEqual([]);
-    expect(tasks).toHaveLength(21);
+    expect(tasks).toHaveLength(fs.readdirSync("tasks").filter((f) => /^TASK-\d{3}_.*\.md$/.test(f)).length);
   });
   it("every section is parsed and non-null", () => {
     for (const t of tasks) for (const [k, v] of Object.entries(t.sections)) expect(v, `${t.meta.taskId} ${k}`).not.toBeNull();
@@ -95,10 +95,11 @@ describe("profile and privacy", () => {
     expect(p.summary.length).toBeGreaterThan(50);
   });
   it("no phone number appears in website content (it may live only in resume/)", () => {
-    // ten or more digits in one run of digits, spaces and dashes looks like a phone number; year ranges do not
-    const looksLikePhone = (text: string) => (text.match(/\+?\d[\d\s-]{8,}\d/g) ?? []).some((m) => m.replace(/\D/g, "").length >= 10);
+    // ten or more digits in one run of digits, spaces and dashes looks like a phone number; year ranges and CVE ids do not
+    const looksLikePhone = (text: string) => (text.replace(/CVE-\d{4}-\d+/g, "").match(/\+?\d[\d\s-]{8,}\d/g) ?? []).some((m) => m.replace(/\D/g, "").length >= 10);
     const files = ["profile.md", ...fs.readdirSync("tasks").map((f) => path.join("tasks", f))];
     for (const f of files) expect(looksLikePhone(fs.readFileSync(f, "utf8")), f).toBe(false);
     expect(looksLikePhone("+91 90000 00000")).toBe(true);
+    expect(looksLikePhone("CVE-2026-114938")).toBe(false);
   });
 });

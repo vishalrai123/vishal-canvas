@@ -2,9 +2,9 @@
 task_id: TASK-010
 title: "Reusable Spring Batch Framework with Logging, Rerun Handling and Distributed Execution"
 category: "Backend Engineering / Batch Processing"
-tags: [spring-batch, remote-partitioning, distributed-execution, restart-rerun, error-handling, messaging, microservices]
+tags: [spring-batch, remote-partitioning, distributed-execution, restart-rerun, error-handling, messaging, microservices, junit]
 role: "Backend Engineer"
-one_line_summary: "Implemented a reusable Spring Batch framework for a microservice application, with structured logging, retry and rerun error handling, and distributed partitioned execution, so new batches are wired through configuration and a single descriptor."
+one_line_summary: "Built and then extended a reusable Spring Batch framework with single-descriptor wiring, multi-entity output, post-job hooks, persistent restart of failed partitions and distributed execution."
 ---
 
 # Reusable Spring Batch Framework with Logging, Rerun Handling and Distributed Execution
@@ -19,6 +19,8 @@ A microservice-based financial application needs batch processing such as bulk u
 - Failed batches needed a controlled way to be restarted or rerun.
 - Large batches needed to be spread across service instances instead of running in a single process.
 - Operations needed reliable status, failure and completion information for every run.
+- A product team needed batches that write several entity types per item, report business result codes and track failures under string or composite keys, which the first version did not support.
+- A restart re-ran every partition instead of resuming the failed run, because the job repository was in memory.
 
 ## 3. Objectives
 
@@ -26,6 +28,9 @@ A microservice-based financial application needs batch processing such as bulk u
 - Implement structured logging and audit of every batch run and failed item.
 - Handle errors with retry and rerun support.
 - Support distributed execution of large batches.
+- Support any output shape and post-job business logic without custom job code.
+- Make restart resume only the failed partitions.
+- Cover the framework with unit tests.
 
 ## 4. Approach & Execution
 
@@ -36,10 +41,15 @@ A microservice-based financial application needs batch processing such as bulk u
 5. **Restart and rerun handling** — Determined automatically whether a launch is new, a restart of a failed run (resumes the same run, skipping completed partitions) or a rerun of a completed run (new run). Stuck executions are marked failed before relaunch, and failed runs can be retried or skipped through scheduler actions.
 6. **Distributed execution** — Used remote partitioning: a master step splits the work and publishes one message per partition to a queue, and worker instances process partitions in parallel. The master coordinates through the shared job repository, failing the run on a failed partition or timeout.
 7. **Scheduler integration** — Batches are launched per tenant from the external job scheduler through a standard command, so any service batch can be scheduled the same way.
+8. **Flexible descriptors (version 2)** — Added a generic descriptor with its own chunk writer and a run-once mode, so a batch can write any output shape, including several entities per item; descriptor readers and additional steps work in every execution mode; retry and skip became opt-in.
+9. **Post-job hook and result codes** — Added an after-job hook that receives string result codes and per-item outcome counts, counted only for committed items.
+10. **Failure tracking by string keys** — Failed items are recorded one row per item under string or composite keys, not only numeric ids.
+11. **Persistent restart** — Moved the job repository to the database so a restart resumes the failed run and re-runs only the failed partitions, and documented retry behaviour in the batch console.
+12. **Test coverage and defect fixes** — Brought the framework module to 481 passing unit tests, including a worker step run for real on an in-memory database, and fixed defects found in use: distributed partitioning failing for descriptor-driven jobs, a partition reader that silently skipped rows when its query filtered on a column the batch updates, and a console that re-sent long launches after a read timeout, creating duplicate runs.
 
 ## 5. Tools & Technologies
 
-`Spring Batch` · `Spring Boot` · `Remote Partitioning` · `Apache Camel` · `JMS Messaging` · `ZooKeeper` · `PostgreSQL` · `Feign` · `XyOps`
+`Spring Batch` · `Spring Boot` · `Remote Partitioning` · `Apache Camel` · `JMS Messaging` · `ZooKeeper` · `PostgreSQL` · `Feign` · `XyOps` · `JUnit` · `H2`
 
 ## 6. Challenges & Mitigations
 
@@ -50,6 +60,9 @@ A microservice-based financial application needs batch processing such as bulk u
 | Runs stuck after a crash | Stuck executions marked failed before relaunch |
 | Visibility of failures in large runs | Failed items and partitions recorded individually, with completion reports |
 | Limiting concurrent launches | Distributed semaphore on console launches per service |
+| Restart re-running completed work | Database-backed job repository; only failed partitions re-run |
+| Pagination skipping rows when the batch changes the filtered column | Reader fixed and covered by a reproducing test |
+| Duplicate launches after client timeouts | Launch requests made safe against re-sends |
 
 ## 7. Outcomes & Impact
 
@@ -59,12 +72,17 @@ A microservice-based financial application needs batch processing such as bulk u
 - Consistent logging, audit and completion reporting for every batch.
 - Restart, rerun and failure handling built in.
 - Distributed, partitioned execution across service instances.
+- Version 2 of the framework: any output shape, post-job hooks with result codes and string-key failure tracking.
+- Restart that resumes a failed run.
+- 481 unit tests on the framework module.
 
 **Value delivered:**
 
 - New batches are wired with one descriptor and a configuration entry rather than custom job code.
 - Large batches can run in parallel across instances.
 - Failed runs recover without manual data fixing.
+- A product team's batch enhancements delivered through configuration and descriptors instead of custom job code.
+- Batch runs no longer report success while skipping rows.
 
 ## 8. Skills Demonstrated
 
@@ -74,14 +92,18 @@ A microservice-based financial application needs batch processing such as bulk u
 - Messaging-based coordination
 - Operational logging and audit design
 - Reusable framework and API design
+- Root-cause analysis of data-correctness defects
 
 ## 9. Resume-Ready Highlights
 
 - Implemented a reusable Spring Batch framework adopted by multiple microservices, where a batch is wired with a single descriptor and a configuration entry.
-- Built restart and rerun handling that detects run type automatically, resumes failed runs without repeating completed partitions and recovers stuck executions.
+- Extended it with generic descriptors for multi-entity output, post-job hooks with result codes and failure tracking by string keys.
+- Built restart and rerun handling that resumes only failed partitions through a persistent job repository and recovers stuck executions.
 - Implemented distributed execution using remote partitioning over messaging, coordinated through the shared job repository.
-- Added structured logging, per-item failure audit and completion reporting for every batch run.
+- Raised the module to 481 unit tests and fixed silent row skipping in partitioned reads and duplicate launches after client timeouts.
 
 ## 10. Full Task Summary
 
 I implemented a Spring Batch framework as a shared module for a microservice application. Services wire a batch by writing one descriptor and a configuration entry, and the framework supplies job construction, parameter handling, execution modes, logging, failure audit and completion reporting. Failed runs are handled through automatic restart or rerun detection, with stuck executions cleaned up before relaunch. Large batches run distributed through remote partitioning, where a master splits work into partitions published to a queue, workers process them in parallel and the master coordinates through the shared job repository. The framework can be reused by any service that needs batches and is launched uniformly by the external job scheduler.
+
+In a second round I extended the framework for a product team: generic descriptors that write any output shape, a post-job hook with business result codes, failure tracking under string keys, opt-in retry and skip, and a persistent job repository so a restart resumes only failed partitions. I covered the module with 481 unit tests and fixed defects found in real use, including silent row skipping in partitioned reads and duplicate launches after client timeouts.
