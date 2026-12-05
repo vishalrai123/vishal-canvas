@@ -45,3 +45,6 @@ tsconfig.tsbuildinfo
 .impeccable/hook.cache.json
 
 resume/build/
+
+# private work intake (collect-work output, holds internal sources)
+intake/

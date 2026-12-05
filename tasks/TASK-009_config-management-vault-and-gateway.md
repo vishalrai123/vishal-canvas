@@ -30,7 +30,7 @@ A microservice-based financial application runs many services across several env
 ## 4. Approach & Execution
 
 1. **Profile-based configuration** — Centralized configuration in a config server with a shared base file, per-service files and per-profile overrides for local, development, SIT, UAT, containerized and cloud deployments. Services pick up the right set by active profile and fetch it at start-up, with fail-fast behaviour.
-2. **Vault for secrets** — Integrated HashiCorp Vault so services read secret configuration (such as credentials) from a key-value store, using read-only policies for services and separate write access for seeding. Secrets are referenced by placeholder in configuration rather than stored in it.
+2. **Vault for secrets** — Integrated HashiCorp Vault so services read secret configuration (such as credentials) from a key-value store, using read-only policies for services and separate write access for seeding. Secrets are referenced by placeholder in configuration rather than stored in it. I later extended this to every credential in the configuration repository, with secrets per service and profile for both local and Docker deployment modes, and wrote VM setup and developer guides for it.
 3. **API gateway** — Implemented a gateway service as the single entry point, with global filters for request tracing and for rate limiting.
 4. **Rate limiting** — Built distributed rate limiting on Redis with IP, user and API strategies, per-path limits, excluded paths and standard rate-limit response headers, returning a throttle response when limits are exceeded.
 5. **Resilience** — Applied resilience libraries to inter-service communication, with circuit breaking, retry and metrics configured centrally.

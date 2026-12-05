@@ -4,6 +4,7 @@ title: "AWS Infrastructure-as-Code Automation with CloudFormation"
 category: "Cloud Infrastructure / DevOps Automation"
 tags: [aws, cloudformation, infrastructure-as-code, python, botocore, iac-generator, disaster-recovery, ami]
 role: "DevOps & Cloud Engineer"
+featured: true
 one_line_summary: "Codified a multi-client AWS estate as parameterised, conditional CloudFormation templates and built a Python platform that turns live environments into deployable templates, cutting new environment creation by over 40% and lookalike creation by 60%."
 ---
 

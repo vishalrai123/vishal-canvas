@@ -35,6 +35,7 @@ A microservice-based financial application consists of many services that had to
 5. **Local deployment for DEV** — Allowed developers to deploy from artifacts built locally, for fast iteration without publishing.
 6. **Pipeline integration** — Exposed the same modes through CI/CD pipelines, selectable by source (artifact or image), action (start, restart, stop) and service group.
 7. **Version control and traceability** — Versioned every service artifact and image, with image tags matching artifact versions. Release pipelines bump versions per module, create release tags and apply database release labels in a single transactional run that rolls back on failure, so any deployed version can be traced to its source release.
+8. **Per-service compose restructuring** — Split the backend and observability stack into one compose file per service in a single deployments folder, so any service can be started or stopped on its own, and fixed the VM deployment issues found along the way.
 
 ## 5. Tools & Technologies
 
