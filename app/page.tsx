@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { discipline, getAllTasks, getDisciplines, getFeatured, getProfile, getTools, leadMetric } from "@/lib/content";
+import { discipline, getAllTasks, getDisciplines, getFeatured, getProfile, leadMetric } from "@/lib/content";
 import { RESUME_URL } from "@/lib/site";
 import { SceneChrome, type SceneRef } from "@/components/scenes/SceneChrome";
 import { ProjectExplorer } from "@/components/scenes/ProjectExplorer";
@@ -19,18 +19,10 @@ function Scene({ id, label, children }: { id: string; label: string; children: R
   );
 }
 
-const camel = (s: string) =>
-  s
-    .replace(/&/g, "and")
-    .split(/[^A-Za-z0-9]+/)
-    .filter(Boolean)
-    .map((w, i) => (i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase()))
-    .join("");
-
 export default function Home() {
   const p = getProfile();
   const tasks = getAllTasks();
-  const featured = getFeatured(4);
+  const [lead, ...rest] = getFeatured(5);
   const paragraphs = p.summary.split(/\n\s*\n/);
 
   const expScenes = p.groups.map((g, i) => ({ id: i === 0 ? "experience" : `experience-${i + 1}`, label: g.name, group: "Experience" }));
@@ -52,7 +44,6 @@ export default function Home() {
     tools: t.sections.tools ?? [],
     highlight: t.sections.highlights?.[0] ?? "",
   }));
-  const bento = ["lg:col-span-2", "", "", "lg:col-span-2"];
 
   return (
     <main className="scenes w-full max-w-full overflow-x-clip">
@@ -152,24 +143,36 @@ export default function Home() {
 
       <Scene id="work" label="Selected work">
         <h2 {...r(0)} className={`reveal ${H2}`}>Selected work</h2>
-        <p {...r(1)} className="reveal mt-4 max-w-2xl text-muted">Projects where the result was measured.</p>
-        <ul className="mt-8 grid grid-flow-dense gap-4 lg:grid-cols-3">
-          {featured.map((t, i) => (
-            <li key={t.meta.taskId} {...r(i + 2)} className={`reveal ${bento[i] ?? ""}`}>
-              <Link href={`/work/${t.meta.slug}/`} className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-link">
-                <span className="font-mono text-xs text-muted">{discipline(t)}</span>
-                <span className="mt-3 text-xl font-semibold leading-snug md:text-2xl">{leadMetric(t)}</span>
-                <span className="mt-2 text-muted">{t.meta.title}</span>
-                <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
-                  {(t.sections.tools ?? []).slice(0, 3).map((x) => (
-                    <span key={x} className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">{x}</span>
-                  ))}
-                </span>
-                <span className="mt-4 text-sm font-medium text-link group-hover:underline">Read the case study &rarr;</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <p {...r(1)} className="reveal mt-4 max-w-2xl text-lg text-muted">AI engineering, performance and platform automation, each with a measured result.</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+          {lead && (
+            <Link href={`/work/${lead.meta.slug}/`} {...r(2)} className="reveal group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface p-7 transition-colors hover:border-link md:p-9">
+              <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100 lg:opacity-60" />
+              <span className="relative text-balance text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">{leadMetric(lead)}</span>
+              <span className="relative mt-5 max-w-xl text-lg text-ink">{lead.meta.title}</span>
+              <span className="relative mt-3 max-w-xl leading-relaxed text-muted">{lead.meta.oneLineSummary}</span>
+              <span className="relative mt-auto flex flex-wrap items-center gap-2 pt-8">
+                {(lead.sections.tools ?? []).slice(0, 4).map((x) => (
+                  <span key={x} className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">{x}</span>
+                ))}
+                <span className="ml-auto text-sm font-medium text-link">Read the case study <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span></span>
+              </span>
+            </Link>
+          )}
+          <ul className="divide-y divide-line border-y border-line">
+            {rest.map((t, i) => (
+              <li key={t.meta.taskId} {...r(i + 3)} className="reveal">
+                <Link href={`/work/${t.meta.slug}/`} className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 transition-colors">
+                  <span>
+                    <span className="block text-lg font-semibold leading-snug transition-colors group-hover:text-link md:text-xl">{leadMetric(t)}</span>
+                    <span className="mt-1 block text-sm text-muted">{t.meta.title}</span>
+                  </span>
+                  <span aria-hidden className="text-muted transition-all group-hover:translate-x-1 group-hover:text-link">&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Scene>
 
       <Scene id="projects" label="All projects">
@@ -182,32 +185,28 @@ export default function Home() {
 
       <Scene id="skills" label="Skills">
         <h2 {...r(0)} className={`reveal ${H2}`}>Skills</h2>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
-          <div {...r(1)} className="reveal overflow-hidden rounded-xl border border-line bg-surface font-mono text-[0.8rem] leading-relaxed">
-            <div className="border-b border-line px-4 py-2.5 text-xs text-muted">skills.ts</div>
-            <pre className="whitespace-pre-wrap break-words p-5"><code>
-              <span className="text-key">export const</span> <span className="text-num">skills</span> = {"{\n"}
-              {p.skills.map((c) => (
-                <span key={c.area}>
-                  {"  "}<span className="text-key">{camel(c.area)}</span>: [{c.items.map((x, i) => (
-                    <span key={x}><span className="text-str">&quot;{x}&quot;</span>{i < c.items.length - 1 ? ", " : ""}</span>
-                  ))}],{"\n"}
-                </span>
-              ))}
-              {"}"} <span className="text-key">as const</span>;
-            </code></pre>
-          </div>
-          <div {...r(2)} className="reveal">
-            <h3 className="text-lg font-semibold">Most used across my projects</h3>
-            <ul className="mt-4 divide-y divide-line border-y border-line">
-              {getTools().slice(0, 10).map((t) => (
-                <li key={t.name} className="flex items-center justify-between py-2.5 text-sm">
-                  <span>{t.name}</span>
-                  <span className="font-mono text-muted">{t.tasks.length}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <p {...r(1)} className="reveal mt-4 max-w-2xl text-lg text-muted">What I am strongest at, and where it shows.</p>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+          <ul className="divide-y divide-line border-y border-line">
+            {p.core.map((c, i) => (
+              <li key={c.name} {...r(i + 2)} className="reveal grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                <h3 className="font-semibold text-ink">{c.name}</h3>
+                <p className="text-sm leading-relaxed text-muted">{c.proof}</p>
+              </li>
+            ))}
+          </ul>
+          <dl {...r(4)} className="reveal space-y-5">
+            {p.skills.map((c) => (
+              <div key={c.area}>
+                <dt className="font-mono text-xs text-muted">{c.area}</dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {c.items.map((x) => (
+                    <span key={x} className="rounded-md border border-line px-2.5 py-1 text-sm text-ink transition-colors hover:border-link hover:text-link">{x}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Scene>
 

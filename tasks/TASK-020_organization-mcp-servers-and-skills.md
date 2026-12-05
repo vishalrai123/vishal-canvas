@@ -4,6 +4,8 @@ title: "Organization-Wide MCP Servers and Agentic Deployment and Migration Skill
 category: "AI Engineering / Developer Productivity"
 tags: [mcp, ai-agents, model-context-protocol, skills, automation, jira, confluence, gitlab, deployment, data-migration, draw-io, ldap]
 role: "DevOps & AI Automation Engineer"
+featured: 2
+impact: "MCP servers adopted across the organization"
 one_line_summary: "Built two MCP servers adopted organization-wide behind an LDAP-authenticated gateway, with agent memory, diagram generation and multi-target scheduling, plus agentic deployment and migration skills."
 ---
 

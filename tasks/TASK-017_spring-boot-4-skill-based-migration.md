@@ -4,6 +4,8 @@ title: "Skill-Based Major Spring Boot Upgrade and Workflow Engine Migration"
 category: "Backend Engineering / Application Modernization"
 tags: [spring-boot-4, migration, ai-skills, workflow-engine, camunda, operaton, microservices, modernization]
 role: "Backend Engineer"
+featured: 4
+impact: "60% less effort on a major Spring Boot upgrade"
 one_line_summary: "Migrated a microservice application to a new major Spring Boot version using AI skills, reducing effort by 60%, packaged the migration as reusable skills for business projects, and solved a workflow engine migration from Camunda to Operaton."
 ---
 

@@ -98,7 +98,7 @@ components:
 
 **Creative North Star: "The Repository"**
 
-The site reads like a well-kept repository: a GitHub-dark canvas, a terminal that introduces the owner, a `competencies.ts` file for skills, and an index that tracks where you are. Each section is a full-screen scene; on large screens the page snaps from scene to scene, and the content of each scene settles in as it arrives. Case studies are calm reading pages in the same palette.
+The site reads like a well-kept repository: a GitHub-dark canvas, a terminal that introduces the owner, a lead case study with a ranked list of measured results, a skills scene of core strengths with their proof beside a curated toolbox, and an index that tracks where you are. Each section is a full-screen scene; on large screens the page snaps from scene to scene, and the content of each scene settles in as it arrives. Case studies are calm reading pages in the same palette.
 
 **Key Characteristics:**
 - GitHub-dark neutrals with one electric-blue accent for actions, links and the active index.
@@ -122,7 +122,7 @@ Display uses weight 600 with tight tracking; body copy holds about 70 characters
 
 ## Layout
 
-Ten scenes, each at least one viewport tall: intro, about, three experience scenes (one per CV group), selected work, all projects, skills, education, contact. Content sits in a 72rem container. On screens at least 1024 by 700 the page uses mandatory scroll snapping; smaller screens scroll freely with a progress bar under the header. A fixed index on the right lists scene groups and highlights the current one.
+Ten scenes, each at least one viewport tall: intro, about, four experience scenes (one per CV group), selected work (one lead panel plus a ranked list, from `featured: 1..5` and each task's `impact` line), all projects, skills, education, contact. Content sits in a 72rem container. On screens at least 1024 by 700 the page uses mandatory scroll snapping; smaller screens scroll freely with a progress bar under the header. A fixed index on the right lists scene groups and highlights the current one.
 
 ## Elevation & Depth
 

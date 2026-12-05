@@ -108,6 +108,7 @@ const ProfileSchema = z.object({
   period: z.string(),
   focus: z.array(z.object({ name: z.string(), text: z.string() })),
   groups: z.array(z.object({ name: z.string(), items: z.array(z.object({ lead: z.string(), text: z.string() })) })),
+  core: z.array(z.object({ name: z.string(), proof: z.string() })),
   skills: z.array(z.object({ area: z.string(), items: z.array(z.string()) })),
   education: z.array(z.object({ school: z.string(), degree: z.string(), period: z.string() })),
   languages: z.array(z.object({ name: z.string(), level: z.string() })),
@@ -128,11 +129,11 @@ export const discipline = (t: Task) => t.meta.category.split("/")[0].trim();
 export const getDisciplines = () => group(getAllTasks(), (t) => [discipline(t)]);
 
 const firstValue = (t: Task) => t.sections.outcomes?.value[0] ?? "";
-export const leadMetric = firstValue;
+export const leadMetric = (t: Task) => t.meta.impact ?? firstValue(t);
 
 // Flagged tasks win; otherwise the tasks whose first value line carries a percentage.
 export function getFeatured(n = 4): Task[] {
   const all = getAllTasks();
-  const flagged = all.filter((t) => t.meta.featured);
+  const flagged = all.filter((t) => t.meta.featured).sort((a, b) => a.meta.featuredRank - b.meta.featuredRank);
   return (flagged.length ? flagged : all.filter((t) => /\d+%/.test(firstValue(t)))).slice(0, n);
 }

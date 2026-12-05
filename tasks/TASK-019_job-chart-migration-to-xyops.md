@@ -4,7 +4,6 @@ title: "Skill-Based Migration of Financial Job Charts to XyOps with HA Scheduler
 category: "DevOps Automation / Job Scheduling"
 tags: [xyops, job2do, js7, job-scheduling, migration, ai-agents, high-availability, conductor, automation]
 role: "DevOps & Automation Engineer"
-featured: true
 one_line_summary: "Migrated industry-adopted financial job charts from job2do and JS7 to XyOps using AI skills, cutting migration and testing effort by more than 65%, proved equivalence with a comparison workbook and built a highly available multi-server XyOps scheduler."
 ---
 
