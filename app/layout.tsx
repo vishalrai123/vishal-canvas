@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { getAllTasks, getProfile } from "@/lib/content";
-import { RESUME_URL, SCENES, SITE_URL } from "@/lib/site";
+import { getPersonalProjects, getProfile, getWorkAssignments } from "@/lib/content";
+import { CV_URL, RESUME_URL, SCENES, SITE_URL } from "@/lib/site";
 import { CommandPalette, PaletteSearchBar, type Command } from "@/components/CommandPalette";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SectionLink } from "@/components/SectionLink";
@@ -35,18 +35,27 @@ const bootScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const p = getProfile();
-  const tasks = getAllTasks();
+  const personal = getPersonalProjects();
+  const work = getWorkAssignments();
+  const totalCount = personal.length + work.length;
+
   const commands: Command[] = [
-    ...SCENES.map((s) => ({ label: s.label, group: "section", scene: s.id })),
-    ...tasks.map((t) => ({
-      label: `${t.meta.taskId} · ${t.meta.title}`,
-      group: t.meta.organization === "Personal Project" ? "personal lab" : "project",
+    ...SCENES.map((s) => ({ label: s.label, group: "Sections", scene: s.id })),
+    ...personal.map((t) => ({
+      label: t.meta.title,
+      group: "Personal Projects",
       path: `/work/${t.meta.slug}/`,
     })),
-    { label: "Download resume (PDF)", group: "resume", href: RESUME_URL },
-    { label: `Copy email ${p.email}`, group: "contact", action: "copy-email" },
-    ...p.links.map((l) => ({ label: `Open ${l.label}`, group: "contact", href: l.url })),
-    { label: "Toggle light / dark theme", group: "settings", action: "theme" },
+    ...work.map((t) => ({
+      label: t.meta.title,
+      group: "Work Assignments",
+      path: `/work/${t.meta.slug}/`,
+    })),
+    { label: "Download 1-page Resume (PDF)", group: "Downloads", href: RESUME_URL },
+    { label: "Download 2-page CV (PDF)", group: "Downloads", href: CV_URL },
+    { label: `Copy email ${p.email}`, group: "Contact", action: "copy-email" },
+    ...p.links.map((l) => ({ label: `Open ${l.label}`, group: "Contact", href: l.url })),
+    { label: "Toggle light / dark theme", group: "Settings", action: "theme" },
   ];
 
   return (
@@ -65,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
 
-            <PaletteSearchBar count={tasks.length} />
+            <PaletteSearchBar count={totalCount} />
 
             <div className="flex shrink-0 items-center gap-2">
               <ThemeToggle />
@@ -76,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               />
               <a
                 href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-accent px-3.5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"
               >
                 <span>Resume</span>

@@ -13,7 +13,7 @@ export interface Command {
   action?: "theme" | "copy-email";
 }
 
-// Ctrl+K / Cmd+K / "/" opens the workbench command palette.
+// Ctrl+K / Cmd+K / "/" opens the categorized command palette.
 export function CommandPalette({ commands, email }: { commands: Command[]; email: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const router = useRouter();
@@ -26,6 +26,20 @@ export function CommandPalette({ commands, email }: { commands: Command[]; email
     const s = q.trim().toLowerCase();
     return s ? commands.filter((c) => `${c.label} ${c.group}`.toLowerCase().includes(s)) : commands;
   }, [q, commands]);
+
+  // Group filtered commands while keeping flat index alignment for ArrowUp/ArrowDown/Enter.
+  const grouped = useMemo(() => {
+    const out: { group: string; entries: { cmd: Command; idx: number }[] }[] = [];
+    list.forEach((cmd, idx) => {
+      let bucket = out.find((g) => g.group === cmd.group);
+      if (!bucket) {
+        bucket = { group: cmd.group, entries: [] };
+        out.push(bucket);
+      }
+      bucket.entries.push({ cmd, idx });
+    });
+    return out;
+  }, [list]);
 
   const open = () => {
     setQ("");
@@ -60,7 +74,7 @@ export function CommandPalette({ commands, email }: { commands: Command[]; email
     }
     ref.current?.close();
     if (c.scene) {
-      if (path === "/") document.getElementById(c.scene)?.scrollIntoView();
+      if (path === "/") document.getElementById(c.scene)?.scrollIntoView({ behavior: "smooth" });
       else router.push(`/#${c.scene}`);
     } else if (c.path) router.push(c.path);
     else if (c.href) window.open(c.href, "_blank", "noopener");
@@ -95,40 +109,50 @@ export function CommandPalette({ commands, email }: { commands: Command[]; email
             setI(0);
           }}
           onKeyDown={onKeyDown}
-          placeholder="Search projects, tools, metrics, or actions..."
-          aria-label="Search sections and projects"
+          placeholder="Search personal projects, work assignments, or downloads..."
+          aria-label="Search sections, personal projects, and work assignments"
           className="min-w-0 flex-1 bg-transparent py-3.5 text-sm outline-none placeholder:text-muted focus-visible:outline-none"
         />
         <kbd className="rounded-[5px] border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.68rem] text-muted">esc</kbd>
       </div>
-      <ul className="max-h-[52vh] overflow-y-auto p-1.5" role="listbox" aria-label="Results">
+      <div className="max-h-[56vh] overflow-y-auto p-2" role="listbox" aria-label="Results">
         {list.length === 0 && (
-          <li className="px-3 py-8 text-center text-sm text-muted">No matches for &quot;{q}&quot;</li>
+          <p className="px-3 py-8 text-center text-sm text-muted">No matches for &quot;{q}&quot;</p>
         )}
-        {list.map((c, n) => (
-          <li key={`${c.group}-${c.label}`} role="option" aria-selected={n === i}>
-            <button
-              type="button"
-              onMouseEnter={() => setI(n)}
-              onClick={() => run(c)}
-              className={`flex w-full items-center justify-between gap-4 rounded-[9px] px-3 py-2 text-left text-sm transition-colors ${
-                n === i ? "bg-accent-soft text-ink" : "text-muted hover:text-ink"
-              }`}
-            >
-              <span className="truncate font-medium">{c.label}</span>
-              <span
-                className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.66rem] ${
-                  c.group === "personal lab"
-                    ? "bg-verified-soft text-verified"
-                    : "bg-surface-2 text-muted"
-                }`}
-              >
-                {c.group}
-              </span>
-            </button>
-          </li>
+        {grouped.map((bucket) => (
+          <div key={bucket.group} className="mb-2 last:mb-0">
+            <p className="px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-muted">
+              {bucket.group}
+            </p>
+            <ul>
+              {bucket.entries.map(({ cmd, idx }) => (
+                <li key={`${cmd.group}-${cmd.label}`} role="option" aria-selected={idx === i}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setI(idx)}
+                    onClick={() => run(cmd)}
+                    className={`flex w-full items-center justify-between gap-4 rounded-[9px] px-3 py-2 text-left text-sm transition-colors ${
+                      idx === i ? "bg-accent-soft text-ink" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    <span className="truncate font-medium">{cmd.label}</span>
+                    {cmd.group === "Personal Projects" && (
+                      <span className="shrink-0 rounded-full bg-verified-soft px-2 py-0.5 text-[0.65rem] font-medium text-verified">
+                        Personal
+                      </span>
+                    )}
+                    {cmd.group === "Work Assignments" && (
+                      <span className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[0.65rem] font-medium text-muted">
+                        Work
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
       {note && (
         <p className="border-t border-line px-4 py-2 text-xs font-medium text-verified" role="status">
           {note}
@@ -144,14 +168,14 @@ export function PaletteSearchBar({ count }: { count: number }) {
       type="button"
       onClick={() => window.dispatchEvent(new Event("open-palette"))}
       className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface text-sm text-muted transition-colors hover:border-line-strong hover:text-ink lg:w-[24rem] lg:justify-between lg:px-3"
-      aria-label={`Search ${count} projects, tools, metrics`}
+      aria-label={`Search ${count} personal projects and work assignments`}
     >
       <span className="flex items-center gap-2">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" strokeLinecap="round" />
         </svg>
-        <span className="hidden truncate lg:inline">Search {count} projects, tools, metrics...</span>
+        <span className="hidden truncate lg:inline">Search personal &amp; work ({count})...</span>
       </span>
       <kbd className="hidden rounded-[5px] border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.66rem] text-muted lg:inline">
         Ctrl K

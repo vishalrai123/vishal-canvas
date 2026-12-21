@@ -17,10 +17,10 @@ export default function NotFound() {
             Back to workbench
           </Link>
           <Link
-            href="/#projects"
+            href="/#work-assignments"
             className="inline-flex h-10 items-center rounded-[9px] border border-line-strong bg-surface px-5 text-sm font-medium text-ink hover:bg-surface-2"
           >
-            Browse projects
+            Browse work assignments
           </Link>
         </div>
       </div>

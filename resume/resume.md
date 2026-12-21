@@ -50,7 +50,7 @@ roles:
           - Designed multi-tenancy into the framework, with tenant context, automatic data segregation and tenant-scoped access control inherited by every adopting application.
           - Built a reusable Spring Batch framework (single-descriptor wiring, multi-entity output, post-job hooks, failed-partition restart, remote partitioning); 481 unit tests (94% line, 85% branch).
           - Load-tested the framework with Gatling and removed waste on the same hardware, cutting p95 latency at 200 users from 1.27 s to 0.034 s, errors to zero and CPU from 98% to 50%, and halving build time.
-          - Upgraded the framework and its applications from JDK 21 to JDK 25 LTS with the AOT cache, timeout budgets and hardened messaging, cutting p95 latency by 84% and start-up time by 29%.
+          - Upgraded the framework and its applications from JDK 21 to JDK 25 LTS with the AOT cache, timeout budgets, hardened messaging and gateway WebSocket memory fixes, cutting p95 latency by 84% and start-up time by 29%.
           - Built an API gateway with custom filters and Redis-backed rate limiting by IP, user and API, Consul service discovery and Resilience4j circuit breaking.
           - Implemented profile-based configuration with a central config server and HashiCorp Vault for secrets, using least-privilege policies.
           - Designed an event-driven email notification framework over SMTP with a shared payload contract and delivery log.
@@ -62,7 +62,7 @@ roles:
           - Built a Python platform on botocore and the CloudFormation IaC Generator that reverse-engineers live environments into templates, cutting lookalike environment creation time by 60%.
           - Built CI/CD pipelines from scratch with Jenkins (Groovy) and GitLab Runner, and centralized Docker deployments from Nexus, S3, ECR and GitLab registries with versioned, traceable artifacts.
           - Integrated switchable Grafana (Prometheus, Loki, Tempo, Alloy) and ELK observability stacks over standardized telemetry.
-          - Remediated a critical pre-auth JVM RCE (CVE-2026-114938) across a containerized estate in one working day, including a zero-lag rolling Kafka restart.
+          - Remediated a critical pre-auth JVM RCE (CVE-2026-114938) across a containerized estate in one working day, with a zero-lag rolling Kafka restart and follow-up hardening on search, messaging and graph-database components.
       - group: Automation, Release & AI Engineering
         bullets:
           - Led the proof of concept and production adoption of Liquibase across a monolith and microservices, with Maven archetypes for new services, gated migrations and two-tier (feature and release) rollback.
@@ -71,7 +71,8 @@ roles:
           - Built Python release tooling for release scoping across code bases, approved-versus-committed change reconciliation and fix-version promotion, plus daily job anomaly reports.
           - Upgraded the framework to Spring Boot 4 using AI agent skills, cutting upgrade effort by 60%, and migrated its workflow engine from Camunda to Operaton.
           - Migrated financial job charts from job2do and JS7 to XyOps using AI skills and agent-driven runs, cutting migration and testing effort by over 65%, and built a highly available XyOps scheduler.
-          - Built two org-wide MCP servers (scheduler tool defs cut 83%, 31 to 6; 8 charts and 1,502 rows validated) and a five-stage agentic development lifecycle with human checkpoints.
+          - Built two org-wide MCP servers (scheduler tool defs cut 83%, 31 to 6; 8 charts and 1,502 rows validated), issue-journal agent memory, draw.io generation, gateway sign-in pages, attachment-download tools and a five-stage agentic lifecycle.
+          - Authored roughly 40 wiki documentation pages covering performance benchmarks, developer guides, validation reports and flow diagrams to standardize platform adoption.
       - group: Frontend, Reporting & Quality
         bullets:
           - Contributed to migrating an Angular monolithic frontend to a React micro-frontend framework on Module Federation, and set up Nexus, ECR and GitLab package registries for frontend artifacts.
@@ -80,10 +81,11 @@ roles:
           - Automated JUnit generation for a legacy monolith with Mockito after evaluating Randoop, EvoSuite, Amazon Q Developer and Diffblue Cover.
 
 results:
-  - Over 65% less migration and testing effort moving financial job charts to XyOps.
-  - 60% less effort for a major Spring Boot upgrade, packaged as reusable skills for other teams.
-  - Over 40% faster new AWS environment creation, and 60% faster lookalike environments.
-  - 30% faster bulk report processing through distributed, highly available execution.
+  - Cut p95 latency at 200 users by 97% (1.27 s to 0.034 s), errors to zero and VM CPU from 98% to 50% on identical hardware.
+  - Converted 32 legacy Oracle releases (190 scripts, 13,347 changesets) with zero failures and 2,160 per-table files in ~6 hours of agent time.
+  - Cut MCP job-scheduler tool definitions by 83% (31 to 6 tools) with zero differences across 8 charts and 1,502 rows.
+  - Over 65% less migration and testing effort moving financial job charts to XyOps; 60% less effort on a Spring Boot 4 upgrade.
+  - Over 40% faster new AWS environment creation, 60% faster lookalike environments, and 30% faster bulk report processing.
 
 projects:
   - name: Cartographer (Open Source)

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="AEGIS local voice-driven AI agent orchestrator architecture diagram">
+  <defs>
+    <style>
+      .bg { fill: #0e1217; }
+      .grid { stroke: #1c2430; stroke-width: 1; }
+      .panel { fill: #151b23; stroke: #2c3747; stroke-width: 1.5; }
+      .panel-accent { fill: #15222b; stroke: #2dd4bf; stroke-width: 1.8; }
+      .panel-warn { fill: #231b12; stroke: #f59e0b; stroke-width: 1.8; }
+      .wire { fill: none; stroke: #4b5a70; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-accent { fill: none; stroke: #2dd4bf; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-warn { fill: none; stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; }
+      .title { fill: #eef2f6; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+      .subtitle { fill: #8b9bb0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 13px; }
+      .group-label { fill: #6e8199; font-family: 'Cascadia Code', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; }
+      .node-title { fill: #eef2f6; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 600; }
+      .node-sub { fill: #93a3b8; font-family: 'Cascadia Code', ui-monospace, monospace; font-size: 11.5px; }
+      .badge-teal { fill: #0d2b2a; stroke: #2dd4bf; stroke-width: 1; }
+      .badge-teal-txt { fill: #5eead4; font-family: 'Cascadia Code', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; }
+      .badge-amber { fill: #2c200e; stroke: #f59e0b; stroke-width: 1; }
+      .badge-amber-txt { fill: #fcd34d; font-family: 'Cascadia Code', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4b5a70"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" class="bg"/>
+  <g opacity="0.55">
+    <path d="M0 80 H1120 M0 160 H1120 M0 240 H1120 M0 320 H1120 M0 400 H1120 M0 480 H1120 M0 560 H1120" class="grid"/>
+    <path d="M160 0 V620 M320 0 V620 M480 0 V620 M640 0 V620 M800 0 V620 M960 0 V620" class="grid"/>
+  </g>
+
+  <!-- Header -->
+  <text x="52" y="54" class="title">AEGIS — Local Voice-Driven Agent Orchestrator</text>
+  <text x="52" y="76" class="subtitle">Floating Windows HUD, dual-mode voice routing, parallel CLI workers, and human-in-the-loop safety gates</text>
+
+  <!-- Zone 1: User Interface & Input -->
+  <rect x="48" y="114" width="236" height="446" rx="12" fill="none" stroke="#243040" stroke-dasharray="5 5"/>
+  <text x="64" y="138" class="group-label">01 · DESKTOP INTERFACE</text>
+
+  <rect x="68" y="160" width="196" height="104" rx="10" class="panel-accent"/>
+  <text x="84" y="190" class="node-title">Floating PyWebView HUD</text>
+  <text x="84" y="212" class="node-sub">Active tasks &amp; live captions</text>
+  <text x="84" y="230" class="node-sub">Question &amp; reply cards</text>
+  <rect x="84" y="240" width="84" height="16" rx="8" class="badge-teal"/>
+  <text x="95" y="252" class="badge-teal-txt">ALWAYS ON</text>
+
+  <rect x="68" y="294" width="196" height="92" rx="10" class="panel"/>
+  <text x="84" y="324" class="node-title">Global Hotkeys</text>
+  <text x="84" y="346" class="node-sub">Ctrl+Shift+Space · Voice</text>
+  <text x="84" y="366" class="node-sub">Alt+Shift+A · Toggle HUD</text>
+
+  <rect x="68" y="416" width="196" height="114" rx="10" class="panel"/>
+  <text x="84" y="446" class="node-title">Dual-Mode Voice</text>
+  <text x="84" y="468" class="node-sub">Primary: Gemini Live</text>
+  <text x="84" y="486" class="node-sub">Fallback: Offline STT + TTS</text>
+  <rect x="84" y="498" width="118" height="18" rx="9" class="badge-teal"/>
+  <text x="95" y="511" class="badge-teal-txt">90s IDLE TIMEOUT</text>
+
+  <!-- Zone 2: Local Daemon & Router -->
+  <rect x="336" y="114" width="320" height="446" rx="12" fill="none" stroke="#243040" stroke-dasharray="5 5"/>
+  <text x="352" y="138" class="group-label">02 · LOCAL DAEMON (LOOPBACK)</text>
+
+  <rect x="358" y="160" width="276" height="104" rx="10" class="panel"/>
+  <text x="376" y="190" class="node-title">FastAPI Control Server</text>
+  <text x="376" y="212" class="node-sub">Queue API · SSE events</text>
+  <text x="376" y="232" class="node-sub">SQLite task &amp; context store</text>
+  <text x="376" y="250" class="node-sub">Windows Job Object lifecycle</text>
+
+  <rect x="358" y="294" width="276" height="100" rx="10" class="panel-accent"/>
+  <text x="376" y="324" class="node-title">Intent Router &amp; Orchestrator</text>
+  <text x="376" y="346" class="node-sub">Local rules first (private)</text>
+  <text x="376" y="366" class="node-sub">LLM routing only when needed</text>
+  <text x="376" y="384" class="node-sub">Enforces approved folder aliases</text>
+
+  <rect x="358" y="424" width="276" height="106" rx="10" class="panel-warn"/>
+  <text x="376" y="454" class="node-title">Human Approval Gate</text>
+  <text x="376" y="476" class="node-sub">Pauses sensitive actions:</text>
+  <text x="376" y="494" class="node-sub">send · submit · delete · post</text>
+  <rect x="376" y="504" width="132" height="18" rx="9" class="badge-amber"/>
+  <text x="387" y="517" class="badge-amber-txt">APPROVE IN HUD</text>
+
+  <!-- Zone 3: Workers & Integrations -->
+  <rect x="708" y="114" width="364" height="446" rx="12" fill="none" stroke="#243040" stroke-dasharray="5 5"/>
+  <text x="724" y="138" class="group-label">03 · WORKERS &amp; AUTOMATION</text>
+
+  <rect x="730" y="160" width="320" height="104" rx="10" class="panel"/>
+  <text x="748" y="190" class="node-title">Parallel Claude CLI Workers</text>
+  <text x="748" y="212" class="node-sub">Scoped project folder aliases</text>
+  <text x="748" y="232" class="node-sub">Streaming status &amp; questions</text>
+  <text x="748" y="250" class="node-sub">Resume via spoken or typed reply</text>
+
+  <rect x="730" y="294" width="320" height="100" rx="10" class="panel"/>
+  <text x="748" y="324" class="node-title">Persistent Browser Automation</text>
+  <text x="748" y="346" class="node-sub">Playwright + saved Chrome profile</text>
+  <text x="748" y="366" class="node-sub">Sign in once; sessions persist</text>
+  <text x="748" y="384" class="node-sub">Web tasks gated by approval rules</text>
+
+  <rect x="730" y="424" width="320" height="106" rx="10" class="panel"/>
+  <text x="748" y="454" class="node-title">Documents &amp; Local Integrations</text>
+  <text x="748" y="476" class="node-sub">Excel &amp; PDF (openpyxl, pypdf)</text>
+  <text x="748" y="496" class="node-sub">Local accounting XML workflows</text>
+  <text x="748" y="514" class="node-sub">Quiet mode &amp; spoken summaries</text>
+
+  <!-- Connectors -->
+  <path d="M264 212 H356" class="wire-accent" marker-end="url(#arrow-teal)"/>
+  <path d="M264 340 H314 V232 H356" class="wire" marker-end="url(#arrow)"/>
+  <path d="M264 472 H314 V350 H356" class="wire-accent" marker-end="url(#arrow-teal)"/>
+  <path d="M496 264 V292" class="wire-accent" marker-end="url(#arrow-teal)"/>
+  <path d="M496 394 V422" class="wire-warn" marker-end="url(#arrow-amber)"/>
+  <path d="M634 328 H682 V212 H728" class="wire-accent" marker-end="url(#arrow-teal)"/>
+  <path d="M634 344 H728" class="wire" marker-end="url(#arrow)"/>
+  <path d="M634 364 H682 V476 H728" class="wire" marker-end="url(#arrow)"/>
+  <path d="M728 494 H682 V477 H636" class="wire-warn" marker-end="url(#arrow-amber)"/>
+  <path d="M358 477 H288 V238 H266" class="wire-warn" marker-end="url(#arrow-amber)"/>
+
+  <!-- Footer legend -->
+  <line x1="52" y1="588" x2="78" y2="588" class="wire-accent"/>
+  <text x="86" y="592" class="node-sub">Command / live voice flow</text>
+  <line x1="296" y1="588" x2="322" y2="588" class="wire"/>
+  <text x="330" y="592" class="node-sub">Worker / tool execution</text>
+  <line x1="522" y1="588" x2="548" y2="588" class="wire-warn"/>
+  <text x="556" y="592" class="node-sub">Human approval gate</text>
+</svg>

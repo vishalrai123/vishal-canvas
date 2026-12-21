@@ -8,9 +8,15 @@ period: "Dec 2026"
 organization: "Personal Project"
 cover: /projects/aegis/logo.png
 gallery:
+  - src: /projects/aegis/architecture.svg
+    alt: AEGIS local voice-driven AI agent orchestrator architecture diagram
+    caption: "System architecture: floating PyWebView HUD, global hotkeys, dual-mode voice (Gemini Live + offline fallback), FastAPI daemon, intent router, parallel Claude CLI workers, and human approval gate."
+  - src: /projects/aegis/hud-preview.jpg
+    alt: Illustrative AEGIS floating HUD widget mockup with synthetic demo tasks
+    caption: "Illustrative floating HUD layout (synthetic tasks): live voice caption strip, parallel worker cards, and amber Approval Needed confirmation gate."
   - src: /projects/aegis/logo.png
     alt: AEGIS desktop voice orchestrator emblem
-    caption: "AEGIS emblem — local Windows FastAPI daemon and floating PyWebView companion for voice-driven Claude CLI orchestration."
+    caption: "AEGIS emblem — local Windows daemon and voice companion."
 one_line_summary: "Built a local Windows daemon and floating voice-enabled desktop widget to queue, monitor, and approve parallel Claude CLI tasks with live Gemini voice, offline fallback, and browser automation."
 ---
 

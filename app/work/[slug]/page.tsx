@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { discipline, getAllTasks, getProfile, getRelated, getTask, leadMetric } from "@/lib/content";
+import { discipline, getAllTasks, getOrderedTasks, getProfile, getRelated, getTask, leadMetric } from "@/lib/content";
 import { Footer } from "@/components/Footer";
 import { ProjectGallery } from "@/components/ProjectGallery";
 
@@ -21,13 +21,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const task = getTask((await params).slug);
   if (!task) notFound();
   const s = task.sections;
-  const all = getAllTasks();
+  const all = getOrderedTasks();
   const idx = all.findIndex((t) => t.meta.taskId === task.meta.taskId);
   const prev = all[idx - 1];
   const next = all[idx + 1];
   const related = getRelated(task);
   const isPersonal = task.meta.organization === "Personal Project";
   const metric = leadMetric(task);
+  const backHref = isPersonal ? "/#personal-projects" : "/#work-assignments";
+  const backLabel = isPersonal ? "← Personal Projects" : "← Work Assignments";
 
   const toc = [
     task.meta.gallery.length > 0 && ["visuals", "Visuals"],
@@ -45,25 +47,22 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
     <>
       <main className="mx-auto max-w-[78rem] px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
         <article>
-          {/* Breadcrumb & metadata chips */}
+          {/* Breadcrumb & metadata chips (zero TASK-NNN shown!) */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/#projects"
+              href={backHref}
               className="inline-flex h-8 items-center rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
-              ← Back to workbench
+              {backLabel}
             </Link>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-[0.7rem] text-muted tabular">
-                {task.meta.taskId}
-              </span>
               {isPersonal ? (
                 <span className="rounded-full border border-verified-line bg-verified-soft px-3 py-1 text-xs font-medium text-verified">
-                  Personal Lab
+                  Personal Project
                 </span>
               ) : (
                 <span className="rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-muted">
-                  {discipline(task)}
+                  Work Assignment · {discipline(task)}
                 </span>
               )}
               {task.meta.confidential && (
@@ -255,7 +254,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {related.map((r) => (
                   <Link key={r.meta.taskId} href={`/work/${r.meta.slug}/`} className="bento-tile bento-tile-link p-5">
-                    <span className="font-mono text-[0.7rem] text-muted tabular">{r.meta.taskId}</span>
+                    <span className="text-xs font-medium text-muted">
+                      {r.meta.organization === "Personal Project" ? "Personal Project" : discipline(r)}
+                    </span>
                     <span className="mt-2 block text-sm font-semibold text-ink">{r.meta.title}</span>
                   </Link>
                 ))}
@@ -266,13 +267,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <nav aria-label="Previous and next project" className="mt-10 grid gap-4 sm:grid-cols-2">
             {prev ? (
               <Link href={`/work/${prev.meta.slug}/`} className="bento-tile bento-tile-link p-5">
-                <span className="font-mono text-[0.7rem] text-muted">← Previous · {prev.meta.taskId}</span>
+                <span className="text-xs font-medium text-muted">← Previous</span>
                 <span className="mt-1 block text-sm font-semibold text-ink">{prev.meta.title}</span>
               </Link>
             ) : <span />}
             {next ? (
               <Link href={`/work/${next.meta.slug}/`} className="bento-tile bento-tile-link p-5 sm:text-right">
-                <span className="font-mono text-[0.7rem] text-muted">{next.meta.taskId} · Next →</span>
+                <span className="text-xs font-medium text-muted">Next →</span>
                 <span className="mt-1 block text-sm font-semibold text-ink">{next.meta.title}</span>
               </Link>
             ) : <span />}

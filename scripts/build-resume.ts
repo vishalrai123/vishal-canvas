@@ -84,18 +84,18 @@ function html(v: Variant) {
   const m = model(v);
   const tight = v === "resume";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(p.name)} - ${tight ? "Resume" : "CV"}</title><style>
-@page { size: A4; margin: ${tight ? "8mm 11mm" : "10mm 13mm"}; }
+@page { size: A4; margin: ${tight ? "9.5mm 12mm" : "11mm 13mm"}; }
 /* ligatures off: Calibri's fi/ft/ti glyphs extract as missing characters in ATS parsers */
 * { box-sizing: border-box; }
-body { margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-family: Calibri, Carlito, Arial, sans-serif; font-size: ${tight ? "9pt" : "9.5pt"}; line-height: ${tight ? 1.2 : 1.26}; color: #111; }
-h1 { margin: 0; font-size: ${tight ? "19pt" : "20pt"}; letter-spacing: .02em; color: #${NAVY}; }
-.title { margin: 1px 0 2px; font-size: ${tight ? "10pt" : "10.5pt"}; color: #333; }
+body { margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-family: Calibri, Carlito, Arial, sans-serif; font-size: ${tight ? "9.3pt" : "10pt"}; line-height: ${tight ? 1.24 : 1.3}; color: #111; }
+h1 { margin: 0; font-size: ${tight ? "20pt" : "21pt"}; letter-spacing: .02em; color: #${NAVY}; }
+.title { margin: 1.5px 0 2.5px; font-size: ${tight ? "10pt" : "10.8pt"}; color: #333; }
 .contact { margin: 0; color: #333; }
-h2 { margin: ${tight ? "6px" : "9px"} 0 2.5px; padding-bottom: 1.5px; font-size: ${tight ? "9.5pt" : "10pt"}; letter-spacing: .08em; text-transform: uppercase; color: #${NAVY}; border-bottom: 1px solid #9aa9bb; }
-h3 { margin: ${tight ? "4px" : "5px"} 0 0; font-size: ${tight ? "9.5pt" : "10pt"}; }
+h2 { margin: ${tight ? "8.5px" : "11px"} 0 3px; padding-bottom: 1.5px; font-size: ${tight ? "9.8pt" : "10.2pt"}; letter-spacing: .08em; text-transform: uppercase; color: #${NAVY}; border-bottom: 1px solid #9aa9bb; }
+h3 { margin: ${tight ? "5px" : "6px"} 0 0; font-size: ${tight ? "9.6pt" : "10.2pt"}; }
 p { margin: 0; }
-ul { margin: 1.5px 0 0; padding-left: 14px; }
-li { margin: 0 0 ${tight ? "1px" : "1.8px"}; }
+ul { margin: 2px 0 0; padding-left: 14px; }
+li { margin: 0 0 ${tight ? "1.8px" : "2.4px"}; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nw { white-space: nowrap; }
 .muted { color: #333; }
@@ -141,9 +141,9 @@ ${m.education.map((e) => `<div class="row"><p><b>${esc(e.degree)}</b>, ${esc(e.s
 
 function docx(v: Variant) {
   const m = model(v);
-  const size = v === "resume" ? 18 : 19; // half-points
+  const size = v === "resume" ? 19 : 20; // half-points
   // sized to the four header lines (name, title, two contact lines) so all of them sit beside it
-  const photo = v === "resume" ? 72 : 76; // px
+  const photo = v === "resume" ? 76 : 80; // px
   const run = (text: string, o: { bold?: boolean; color?: string; size?: number } = {}) => new TextRun({ text, font: "Calibri", size, ...o });
   const heading = (text: string) =>
     new Paragraph({
@@ -194,7 +194,7 @@ function docx(v: Variant) {
     heading("Languages"),
     para([run(p.languages.map((l) => `${l.name} (${l.level})`).join(", "))]),
   ];
-  const margin = v === "resume" ? 500 : 620; // twips
+  const margin = v === "resume" ? 540 : 620; // twips
   return new Document({
     creator: p.name,
     title: `${p.name} - ${v === "resume" ? "Resume" : "CV"}`,
@@ -213,12 +213,12 @@ async function main() {
   let bad = 0;
   for (const v of ["resume", "cv"] as Variant[]) {
     const htmlFile = path.join(BUILD, `${NAMES[v]}.html`);
-    // only the 1-page resume PDF is published on the website
-    const pdfFile = path.join(v === "resume" ? SITE : FILES, `${NAMES[v]}.pdf`);
+    // publish both the 1-page resume PDF and 2-page CV PDF on the website
+    const pdfFile = path.join(SITE, `${NAMES[v]}.pdf`);
     fs.writeFileSync(htmlFile, html(v));
     execFileSync(BROWSER, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href], { stdio: "ignore" });
     fs.writeFileSync(path.join(FILES, `${NAMES[v]}.docx`), await Packer.toBuffer(docx(v)));
-    if (v === "resume") fs.copyFileSync(pdfFile, path.join(FILES, `${NAMES[v]}.pdf`));
+    fs.copyFileSync(pdfFile, path.join(FILES, `${NAMES[v]}.pdf`));
     const n = pages(fs.readFileSync(pdfFile));
     console.log(`${NAMES[v]}: PDF ${n} page(s), expected ${EXPECT[v]}`);
     if (n !== EXPECT[v]) bad++;

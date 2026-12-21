@@ -1,30 +1,15 @@
 import Link from "next/link";
-import { discipline, getAllTasks, getDisciplines, getProfile, leadMetric } from "@/lib/content";
-import { BASE_PATH, RESUME_URL } from "@/lib/site";
-import { ProjectsMatrix, type MatrixItem } from "@/components/ProjectsMatrix";
-
-function LabIcon({ id }: { id: string }) {
-  if (id === "TASK-027") {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M9 4v16M9 11h12" />
-      </svg>
-    );
-  }
-  if (id === "TASK-028") {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 13h4l3-7 4 12 3-5h4" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2" />
-    </svg>
-  );
-}
+import {
+  discipline,
+  getPersonalProjects,
+  getProfile,
+  getWorkAssignments,
+  getWorkDisciplines,
+  leadMetric,
+  type Task,
+} from "@/lib/content";
+import { BASE_PATH, CV_URL } from "@/lib/site";
+import { PersonalProjectsGrid, ProjectsMatrix, type ShowcaseItem } from "@/components/ProjectsMatrix";
 
 const LAB_SUBTITLES: Record<string, string> = {
   "TASK-027": "Playwright UI regression guard · Public",
@@ -32,14 +17,9 @@ const LAB_SUBTITLES: Record<string, string> = {
   "TASK-029": "Local voice AI daemon · Personal",
 };
 
-export default function Home() {
-  const p = getProfile();
-  const tasks = getAllTasks();
-  const personalTasks = tasks.filter((t) => t.meta.organization === "Personal Project");
-  const paragraphs = p.summary.split(/\n\s*\n/);
-
-  const matrixItems: MatrixItem[] = tasks.map((t) => ({
-    taskId: t.meta.taskId,
+function toShowcaseItem(t: Task): ShowcaseItem {
+  return {
+    id: t.meta.taskId,
     slug: t.meta.slug,
     title: t.meta.title,
     discipline: discipline(t),
@@ -49,8 +29,17 @@ export default function Home() {
     metric: leadMetric(t),
     highlights: t.sections.highlights ?? [],
     isPersonal: t.meta.organization === "Personal Project",
+    cover: t.meta.cover,
     links: t.meta.links ?? [],
-  }));
+  };
+}
+
+export default function Home() {
+  const p = getProfile();
+  const personalTasks = getPersonalProjects();
+  const workTasks = getWorkAssignments();
+  const workDisciplines = getWorkDisciplines().map((d) => d.name);
+  const paragraphs = p.summary.split(/\n\s*\n/);
 
   return (
     <main className="mx-auto max-w-[78rem] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
@@ -66,20 +55,22 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="#projects"
+              href="#work-assignments"
               className="inline-flex h-10 items-center gap-2 rounded-[9px] bg-accent px-5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"
             >
-              Browse {tasks.length} Projects <span aria-hidden="true">→</span>
+              Browse Work <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#personal-projects"
+              className="inline-flex h-10 items-center gap-2 rounded-[9px] border border-line-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-2"
+            >
+              Personal Projects
             </a>
             <a
               href="#contact"
-              className="inline-flex h-10 items-center gap-2 rounded-[9px] border border-line-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-2"
+              className="inline-flex h-10 items-center gap-2 rounded-[9px] border border-line bg-bg px-4 text-sm font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              Email / Links
+              Contact
             </a>
           </div>
         </div>
@@ -201,7 +192,7 @@ export default function Home() {
           </span>
         </Link>
 
-        {/* Row 3: Personal Lab Launchpad */}
+        {/* Row 3: Personal Projects quick launchpad */}
         {personalTasks.map((t) => {
           const shortName = t.meta.title.split(":")[0];
           const sub = LAB_SUBTITLES[t.meta.taskId] ?? discipline(t);
@@ -211,16 +202,10 @@ export default function Home() {
               href={`/work/${t.meta.slug}/`}
               className="bento-tile bento-tile-link group flex items-center gap-4 px-5 py-4"
             >
-              <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-bg text-muted transition-colors group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-link">
-                {t.meta.cover ? (
+              <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-bg">
+                {t.meta.cover && (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={`${BASE_PATH}${t.meta.cover}`}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <LabIcon id={t.meta.taskId} />
+                  <img src={`${BASE_PATH}${t.meta.cover}`} alt="" className="h-full w-full object-cover" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -235,9 +220,32 @@ export default function Home() {
         })}
       </section>
 
-      {/* INTERACTIVE PROJECTS WORKBENCH */}
-      <section id="projects" aria-label="Projects workbench" className="mt-10 scroll-mt-20">
-        <ProjectsMatrix items={matrixItems} disciplines={getDisciplines().map((d) => d.name)} />
+      {/* SECTION 1: PERSONAL PROJECTS */}
+      <section id="personal-projects" aria-label="Personal projects" className="mt-16 scroll-mt-20">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+          <div>
+            <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">Personal Projects</h2>
+            <p className="mt-1 text-sm text-muted">
+              Independent developer tools and applications designed, built, and shipped end to end.
+            </p>
+          </div>
+          <span className="font-mono text-xs text-verified tabular">{personalTasks.length} shipped</span>
+        </div>
+        <PersonalProjectsGrid items={personalTasks.map(toShowcaseItem)} />
+      </section>
+
+      {/* SECTION 2: WORK ASSIGNMENTS (ordered by impact & importance, zero TASK-NNN shown) */}
+      <section id="work-assignments" aria-label="Work assignments" className="mt-20 scroll-mt-20">
+        <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+          <div>
+            <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">Work Assignments</h2>
+            <p className="mt-1 text-sm text-muted">
+              Enterprise FinTech platform, AI automation, performance, and DevOps deliverables — led by highest impact.
+            </p>
+          </div>
+          <span className="font-mono text-xs text-muted tabular">{workTasks.length} case studies</span>
+        </div>
+        <ProjectsMatrix items={workTasks.map(toShowcaseItem)} disciplines={workDisciplines} />
       </section>
 
       {/* EXPERIENCE (2x2 Bento Capability Tiles) */}
@@ -305,7 +313,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT, EDUCATION & LANGUAGES */}
+      {/* ABOUT, ACHIEVEMENTS, EDUCATION & LANGUAGES */}
       <section id="about" aria-label="About and education" className="mt-20 grid gap-4 scroll-mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="bento-tile p-6 sm:p-8">
           <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">About</h2>
@@ -370,7 +378,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONTACT CLOSE */}
+      {/* CONTACT CLOSE (Bottom button downloads the 2-page CV PDF!) */}
       <section id="contact" aria-label="Contact" className="mt-16 scroll-mt-20">
         <div className="bento-tile flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -386,10 +394,12 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={RESUME_URL}
+              href={CV_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-10 items-center gap-1.5 rounded-[9px] bg-accent px-5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"
             >
-              Download resume ↗
+              Download CV ↗
             </a>
             {p.links.map((l) => (
               <a

@@ -132,6 +132,58 @@ export const getDisciplines = () => group(getAllTasks(), (t) => [discipline(t)])
 const firstValue = (t: Task) => t.sections.outcomes?.value[0] ?? "";
 export const leadMetric = (t: Task) => t.meta.impact ?? firstValue(t);
 
+// Curated impact-first order: strongest measured outcomes and core strengths lead ("first impression is last impression").
+const IMPACT_ORDER: string[] = [
+  // Flagship enterprise impact
+  "TASK-022", // p95 latency 1.27 s -> 0.034 s (-97%)
+  "TASK-020", // Org-wide MCP servers (31 -> 6 tools, -83%)
+  "TASK-025", // Liquibase adoption kit (13,347 Oracle changesets, 0 failures)
+  "TASK-017", // Spring Boot 4 AI-skill migration (-60% effort)
+  "TASK-002", // AWS CloudFormation IaC (40-60% faster envs)
+  // High-impact modernization & reliability
+  "TASK-023", // JDK 25 LTS + AOT Cache + resilience
+  "TASK-024", // Reusable Gatling framework + CLI + CI gate + JMeter converter
+  "TASK-019", // Job charts -> XyOps AI migration (>65% less effort)
+  "TASK-021", // Developer Agentic Lifecycle
+  "TASK-026", // Critical JVM RCE remediation in 1 working day
+  "TASK-015", // Amazon EKS + Helm production platform
+  "TASK-010", // Spring Batch framework (481 tests, 94%/85% coverage)
+  // Core platform & architecture
+  "TASK-006", // Spring Security + JWT + OAuth2 Auth
+  "TASK-016", // Multi-tenancy framework
+  "TASK-009", // Vault & API Gateway
+  "TASK-001", // Liquibase PoC -> production
+  "TASK-011", // Switchable Grafana & ELK observability
+  "TASK-013", // CI/CD pipelines (Jenkins Groovy & GitLab Runner)
+  "TASK-004", // Centralized reporting (30% faster bulk reports)
+  "TASK-003", // Pre-release automation toolkit
+  // Delivery, frontend & quality
+  "TASK-008", // Centralized Docker deployment
+  "TASK-012", // React widgets, workspaces & CDC
+  "TASK-007", // Angular -> React micro-frontend migration
+  "TASK-014", // Frontend package & registry management
+  "TASK-018", // Event-driven email notification framework
+  "TASK-005", // Automated JUnit generation (4-tool eval)
+  // Personal projects (public flagship first)
+  "TASK-027", // Cartographer
+  "TASK-028", // StakeWake
+  "TASK-029", // AEGIS
+];
+
+const rankOf = (id: string) => {
+  const idx = IMPACT_ORDER.indexOf(id);
+  return idx === -1 ? IMPACT_ORDER.length : idx;
+};
+
+export function sortByImpact(tasks: Task[]): Task[] {
+  return [...tasks].sort((a, b) => rankOf(a.meta.taskId) - rankOf(b.meta.taskId) || a.meta.taskId.localeCompare(b.meta.taskId));
+}
+
+export const getOrderedTasks = (): Task[] => sortByImpact(getAllTasks());
+export const getPersonalProjects = (): Task[] => sortByImpact(getAllTasks().filter((t) => t.meta.organization === "Personal Project"));
+export const getWorkAssignments = (): Task[] => sortByImpact(getAllTasks().filter((t) => t.meta.organization !== "Personal Project"));
+export const getWorkDisciplines = () => group(getWorkAssignments(), (t) => [discipline(t)]);
+
 // Flagged tasks win; otherwise the tasks whose first value line carries a percentage.
 export function getFeatured(n = 4): Task[] {
   const all = getAllTasks();
