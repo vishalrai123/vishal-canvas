@@ -2,15 +2,31 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[100svh] items-center px-6">
-      <div className="mx-auto w-full max-w-3xl">
-        <p className="font-mono text-sm text-muted">
-          <span className="text-ok">$</span> cd this-page
+    <main className="flex min-h-[100svh] items-center px-5 pt-14 md:px-8">
+      <div className="mx-auto w-full max-w-2xl border border-line bg-surface p-8 md:p-10">
+        <p className="font-mono text-xs uppercase tracking-[0.08em] text-link tabular">
+          HTTP 404 · Route not found
         </p>
-        <p className="mt-1 font-mono text-sm text-muted">cd: no such file or directory</p>
-        <h1 className="mt-8 text-4xl font-semibold md:text-6xl">This page does not exist.</h1>
-        <p className="mt-4 max-w-xl text-lg text-muted">The link may be old, or the project may have been renamed.</p>
-        <Link href="/" className="mt-10 inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-on-accent hover:brightness-110">Back to the portfolio</Link>
+        <h1 className="mt-4 text-3xl font-bold text-ink md:text-5xl">
+          This page does not exist.
+        </h1>
+        <p className="mt-4 text-muted">
+          The link may be outdated, or the case study may have moved.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center rounded-[3px] bg-accent px-5 font-mono text-xs font-semibold uppercase tracking-[0.07em] text-accent-ink hover:brightness-110"
+          >
+            Back to overview
+          </Link>
+          <Link
+            href="/#projects"
+            className="inline-flex h-10 items-center rounded-[3px] border border-line-strong bg-bg px-5 font-mono text-xs font-semibold uppercase tracking-[0.07em] text-ink hover:border-link hover:text-link"
+          >
+            Browse all projects
+          </Link>
+        </div>
       </div>
     </main>
   );

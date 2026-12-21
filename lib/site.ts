@@ -4,14 +4,14 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishalrai12
 
 export const RESUME_URL = `${BASE_PATH}/resume/vishal-rai-resume.pdf`;
 
-// Top-level scenes on the home page, in order. Experience expands to one scene per CV group.
+// Top-level sections on the home page, in order.
 export const SCENES = [
-  { id: "intro", label: "Intro" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
+  { id: "topology", label: "Overview & Topology" },
   { id: "work", label: "Selected work" },
+  { id: "lab", label: "Personal lab" },
   { id: "projects", label: "All projects" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  { id: "about", label: "About & Education" },
   { id: "contact", label: "Contact" },
 ] as const;

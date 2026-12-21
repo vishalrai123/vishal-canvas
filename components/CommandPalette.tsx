@@ -7,14 +7,13 @@ import { toggleTheme } from "./ThemeToggle";
 export interface Command {
   label: string;
   group: string;
-  // a scene id on the home page, an in-site path, or an external/static URL
   scene?: string;
   path?: string;
   href?: string;
   action?: "theme" | "copy-email";
 }
 
-// Ctrl+K / Cmd+K / "/" opens a palette to jump to any scene or project.
+// Ctrl+K / Cmd+K / "/" opens the schematic command palette.
 export function CommandPalette({ commands, email }: { commands: Command[]; email: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const router = useRouter();
@@ -81,10 +80,10 @@ export function CommandPalette({ commands, email }: { commands: Command[]; email
       ref={ref}
       aria-label="Command palette"
       onClick={(e) => e.target === ref.current && ref.current?.close()}
-      className="m-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-ink shadow-[0_16px_48px_rgb(1_4_9/0.6)] backdrop:bg-black/50"
+      className="m-auto mt-[12vh] w-[min(42rem,calc(100vw-2rem))] rounded-[4px] border border-line-strong bg-surface p-0 text-ink shadow-[0_24px_64px_rgb(0_0_0/0.45)] backdrop:bg-black/60"
     >
       <div className="flex items-center gap-3 border-b border-line px-4 transition-colors focus-within:border-link">
-        <span className="font-mono text-link" aria-hidden="true">&gt;</span>
+        <span className="font-mono text-xs font-semibold text-link" aria-hidden="true">&gt;_</span>
         <input
           autoFocus
           value={q}
@@ -93,29 +92,39 @@ export function CommandPalette({ commands, email }: { commands: Command[]; email
             setI(0);
           }}
           onKeyDown={onKeyDown}
-          placeholder="Jump to a section or project"
+          placeholder="Jump to a section, project, or action..."
           aria-label="Search sections and projects"
-          className="min-w-0 flex-1 bg-transparent py-4 font-mono text-sm outline-none placeholder:text-muted focus-visible:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-3.5 font-mono text-sm outline-none placeholder:text-muted focus-visible:outline-none"
         />
-        <kbd className="rounded border border-line px-1.5 font-mono text-xs text-muted">esc</kbd>
+        <kbd className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.68rem] uppercase text-muted">esc</kbd>
       </div>
-      <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox" aria-label="Results">
-        {list.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">No matches for &quot;{q}&quot;</li>}
+      <ul className="max-h-[52vh] overflow-y-auto p-1.5" role="listbox" aria-label="Results">
+        {list.length === 0 && (
+          <li className="px-3 py-8 text-center font-mono text-xs text-muted">NO MATCHES FOR &quot;{q.toUpperCase()}&quot;</li>
+        )}
         {list.map((c, n) => (
           <li key={`${c.group}-${c.label}`} role="option" aria-selected={n === i}>
             <button
               type="button"
               onMouseEnter={() => setI(n)}
               onClick={() => run(c)}
-              className={`flex w-full items-center justify-between gap-4 rounded-md px-3 py-2 text-left text-sm ${n === i ? "bg-surface-2 text-ink" : "text-muted"}`}
+              className={`flex w-full items-center justify-between gap-4 rounded-[3px] px-3 py-2 text-left text-sm transition-colors ${
+                n === i ? "bg-accent-soft text-ink" : "text-muted hover:text-ink"
+              }`}
             >
               <span className="truncate">{c.label}</span>
-              <span className="shrink-0 font-mono text-xs text-muted">{c.group}</span>
+              <span className={`shrink-0 font-mono text-[0.68rem] uppercase tracking-wider ${c.group === "personal lab" ? "text-verified" : "text-muted"}`}>
+                {c.group}
+              </span>
             </button>
           </li>
         ))}
       </ul>
-      {note && <p className="border-t border-line px-4 py-2 font-mono text-xs text-ok" role="status">{note}</p>}
+      {note && (
+        <p className="border-t border-line px-4 py-2 font-mono text-xs text-verified" role="status">
+          {note}
+        </p>
+      )}
     </dialog>
   );
 }
@@ -125,10 +134,10 @@ export function PaletteButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("open-palette"))}
-      className="flex h-8 items-center gap-2 rounded-md border border-line px-2.5 text-sm text-muted transition-colors hover:border-muted hover:text-ink"
+      className="flex h-8 items-center gap-2 rounded-[3px] border border-line bg-surface px-2.5 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-muted transition-colors hover:border-line-strong hover:text-ink"
     >
-      <span className="hidden sm:inline">Search</span>
-      <kbd className="font-mono text-xs">Ctrl K</kbd>
+      <span className="hidden sm:inline">Ctrl+K</span>
+      <span className="sm:hidden">Find</span>
     </button>
   );
 }
