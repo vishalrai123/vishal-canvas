@@ -1,511 +1,380 @@
 import Link from "next/link";
-import { discipline, getAllTasks, getDisciplines, getFeatured, getProfile, leadMetric } from "@/lib/content";
-import type { Task } from "@/lib/content";
+import { discipline, getAllTasks, getDisciplines, getProfile, leadMetric } from "@/lib/content";
 import { RESUME_URL } from "@/lib/site";
-import { ArchitectureTopology, type TopologyNode } from "@/components/ArchitectureTopology";
 import { ProjectsMatrix, type MatrixItem } from "@/components/ProjectsMatrix";
 
-const BTN = "inline-flex h-10 items-center justify-center rounded-[3px] px-5 font-mono text-xs font-semibold uppercase tracking-[0.07em] transition-all";
-const PRIMARY = `${BTN} bg-accent text-accent-ink hover:brightness-110`;
-const SECONDARY = `${BTN} border border-line-strong bg-surface text-ink hover:border-link hover:text-link`;
-const H2 = "text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-ink";
-
-function toTopologyProject(t: Task) {
-  return {
-    taskId: t.meta.taskId,
-    slug: t.meta.slug,
-    title: t.meta.title,
-    metric: leadMetric(t),
-    summary: t.meta.oneLineSummary,
-  };
+function LabIcon({ id }: { id: string }) {
+  if (id === "TASK-027") {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M9 4v16M9 11h12" />
+      </svg>
+    );
+  }
+  if (id === "TASK-028") {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 13h4l3-7 4 12 3-5h4" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2" />
+    </svg>
+  );
 }
+
+const LAB_SUBTITLES: Record<string, string> = {
+  "TASK-027": "Playwright UI regression guard · Public",
+  "TASK-028": "Equity co-pilot on Vercel · Live App",
+  "TASK-029": "Local voice AI daemon · Personal",
+};
 
 export default function Home() {
   const p = getProfile();
   const tasks = getAllTasks();
-  const byId = new Map(tasks.map((t) => [t.meta.taskId, t]));
-  const pick = (...ids: string[]) => ids.map((id) => byId.get(id)).filter((t): t is Task => Boolean(t)).map(toTopologyProject);
-
-  const [lead, ...restFeatured] = getFeatured(5);
   const personalTasks = tasks.filter((t) => t.meta.organization === "Personal Project");
-  const enterpriseCount = tasks.length - personalTasks.length;
   const paragraphs = p.summary.split(/\n\s*\n/);
-
-  const topologyNodes: TopologyNode[] = [
-    {
-      id: "core",
-      label: "Core Platform",
-      sublabel: "Spring Boot · JDK 25",
-      projects: pick("TASK-022", "TASK-023", "TASK-010", "TASK-016", "TASK-006"),
-    },
-    {
-      id: "mcp",
-      label: "MCP & AI Agents",
-      sublabel: "Org servers · skills",
-      verified: true,
-      projects: pick("TASK-020", "TASK-021", "TASK-017", "TASK-019"),
-    },
-    {
-      id: "load",
-      label: "Load Framework",
-      sublabel: "Gatling · JMeter",
-      projects: pick("TASK-024", "TASK-022", "TASK-005"),
-    },
-    {
-      id: "cloud",
-      label: "AWS / EKS & IaC",
-      sublabel: "CloudFormation · Helm",
-      projects: pick("TASK-002", "TASK-015", "TASK-013", "TASK-008", "TASK-026"),
-    },
-    {
-      id: "liquibase",
-      label: "Liquibase Kit",
-      sublabel: "Oracle · PostgreSQL",
-      verified: true,
-      projects: pick("TASK-025", "TASK-001", "TASK-003"),
-    },
-    {
-      id: "cartographer",
-      label: "Cartographer",
-      sublabel: "Playwright guard",
-      personal: true,
-      verified: true,
-      projects: pick("TASK-027"),
-    },
-    {
-      id: "stakewake",
-      label: "StakeWake",
-      sublabel: "Portfolio co-pilot",
-      personal: true,
-      verified: true,
-      projects: pick("TASK-028"),
-    },
-    {
-      id: "aegis",
-      label: "AEGIS",
-      sublabel: "Voice AI daemon",
-      personal: true,
-      projects: pick("TASK-029"),
-    },
-  ];
 
   const matrixItems: MatrixItem[] = tasks.map((t) => ({
     taskId: t.meta.taskId,
     slug: t.meta.slug,
     title: t.meta.title,
     discipline: discipline(t),
+    role: t.meta.role,
     summary: t.meta.oneLineSummary,
     tools: t.sections.tools ?? [],
     metric: leadMetric(t),
+    highlights: t.sections.highlights ?? [],
     isPersonal: t.meta.organization === "Personal Project",
     links: t.meta.links ?? [],
   }));
 
-  const readoutRows = [
-    { key: "P95_LATENCY", val: "1.27 s → 0.034 s", tone: "amber" as const, href: "/work/performance-engineering-load-testing/" },
-    { key: "LIQUIBASE_RUN", val: "13,347 / 0 FAIL", tone: "verified" as const, href: "/work/liquibase-adoption-kit/" },
-    { key: "MCP_CONTEXT", val: "31 → 6 TOOLS (−83%)", tone: "amber" as const, href: "/work/organization-mcp-servers-and-skills/" },
-  ];
-
   return (
-    <main className="w-full overflow-x-clip pt-14">
-      {/* 1. HERO + INTERACTIVE ARCHITECTURE TOPOLOGY */}
-      <section id="topology" aria-label="Overview and system architecture topology" className="px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-            <div>
-              <h1 className="text-[clamp(2.35rem,5vw,4.15rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
-                Platform, Cloud &amp; AI Systems Engineer
-              </h1>
-              <p className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-muted">
-                {p.tagline}
-              </p>
+    <main className="mx-auto max-w-[78rem] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
+      {/* ABOVE-THE-FOLD LIVING BENTO GRID */}
+      <section id="overview" aria-label="Portfolio overview" className="grid gap-4 lg:grid-cols-3">
+        {/* Row 1 Left: 2-column Hero tile */}
+        <div className="bento-tile flex flex-col justify-center p-7 sm:p-8 lg:col-span-2">
+          <h1 className="text-[clamp(1.75rem,3.1vw,2.4rem)] font-bold leading-[1.15] tracking-[-0.03em] text-ink">
+            {p.name} — AI-First Platform &amp; DevOps Engineer
+          </h1>
+          <p className="mt-3 text-[0.98rem] text-muted">
+            Spring Boot frameworks · AWS / EKS · MCP automation · {p.years} yrs, FinTech
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="inline-flex h-10 items-center gap-2 rounded-[9px] bg-accent px-5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"
+            >
+              Browse {tasks.length} Projects <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex h-10 items-center gap-2 rounded-[9px] border border-line-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-2"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              Email / Links
+            </a>
+          </div>
+        </div>
 
-              {/* 3-row tabular telemetry readout strip */}
-              <ul className="mt-7 divide-y divide-line border border-line bg-surface">
-                {readoutRows.map((row) => (
-                  <li key={row.key}>
-                    <Link
-                      href={row.href}
-                      className="group flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-surface-2"
-                    >
-                      <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-muted">
-                        {row.key}
-                      </span>
-                      <span className="flex items-center gap-2 font-mono text-xs font-medium tabular sm:text-[0.8rem]">
-                        {row.tone === "verified" && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-verified" aria-hidden="true" />
-                        )}
-                        <span className={row.tone === "verified" ? "text-verified" : "text-link"}>
-                          {row.val}
-                        </span>
-                        <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink">
-                          &rarr;
-                        </span>
-                      </span>
-                    </Link>
+        {/* Row 1 Right: Performance Impact bar card */}
+        <Link
+          href="/work/performance-engineering-load-testing/"
+          className="bento-tile bento-tile-link group flex flex-col justify-between p-6"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em] text-muted">
+              Performance Impact
+            </span>
+            <span className="rounded-full border border-verified-line bg-verified-soft px-2.5 py-0.5 text-[0.7rem] font-medium text-verified">
+              0 errors
+            </span>
+          </div>
+
+          <div className="mt-4">
+            <p className="text-[clamp(2.4rem,3.6vw,3rem)] font-bold leading-none tracking-[-0.035em] text-ink tabular">
+              97%↓
+            </p>
+            <div className="mt-4 space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="h-3 flex-1 rounded-[4px] bg-bar-track/75" aria-hidden="true" />
+                <span className="w-14 text-right font-mono text-[0.72rem] text-muted tabular">1.27 s</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="h-3 w-2.5 rounded-[4px] bg-accent" aria-hidden="true" />
+                <span className="font-mono text-[0.72rem] font-medium text-link tabular">0.034 s</span>
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-muted tabular">p95 @ 200 users · same hardware</p>
+          </div>
+        </Link>
+
+        {/* Row 2 Tile 1: Liquibase Kit */}
+        <Link
+          href="/work/liquibase-adoption-kit/"
+          className="bento-tile bento-tile-link flex flex-col justify-between p-6"
+        >
+          <div className="flex items-center gap-2 text-muted">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <ellipse cx="12" cy="5.5" rx="8" ry="2.8" />
+              <path d="M4 5.5v13c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8v-13" />
+              <path d="M4 12c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8" />
+            </svg>
+            <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em]">
+              Liquibase Kit
+            </span>
+          </div>
+
+          <div className="mt-4">
+            <p className="text-[clamp(2.2rem,3.4vw,2.85rem)] font-bold leading-none tracking-[-0.035em] text-ink tabular">
+              13,347
+            </p>
+            <p className="mt-2 text-sm text-muted">Oracle changesets converted</p>
+          </div>
+
+          <span className="mt-4 inline-flex w-fit rounded-full border border-verified-line bg-verified-soft px-3 py-1 text-xs font-medium text-verified tabular">
+            0 failures · ~6h agent time
+          </span>
+        </Link>
+
+        {/* Row 2 Tile 2: Org MCP Servers */}
+        <Link
+          href="/work/organization-mcp-servers-and-skills/"
+          className="bento-tile bento-tile-link flex flex-col justify-between p-6"
+        >
+          <div className="flex items-center gap-2 text-muted">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="6" rx="1.5" />
+              <rect x="3" y="14" width="18" height="6" rx="1.5" />
+              <circle cx="7" cy="7" r="0.8" fill="currentColor" />
+              <circle cx="7" cy="17" r="0.8" fill="currentColor" />
+            </svg>
+            <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em]">
+              Org MCP Servers
+            </span>
+          </div>
+
+          <div className="mt-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="h-5 flex-1 rounded-[5px] bg-bar-track/75" aria-hidden="true" />
+              <span className="w-16 font-mono text-xs text-muted tabular">31 tools</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="h-5 w-[19%] min-w-[2.5rem] rounded-[5px] bg-accent" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium text-link tabular">6 tools</span>
+            </div>
+          </div>
+
+          <p className="mt-5 text-sm font-semibold text-ink tabular">83% context reduction</p>
+        </Link>
+
+        {/* Row 2 Tile 3: AWS IaC Platform */}
+        <Link
+          href="/work/cloud-infrastructure-as-code-automation/"
+          className="bento-tile bento-tile-link flex flex-col justify-between p-6"
+        >
+          <div className="flex items-center gap-2 text-muted">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 8.8 3.8 3.8 0 0 0 7 18Z" />
+            </svg>
+            <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em]">
+              AWS IaC Platform
+            </span>
+          </div>
+
+          <div className="mt-4">
+            <p className="text-[clamp(2.2rem,3.4vw,2.85rem)] font-bold leading-none tracking-[-0.035em] text-ink tabular">
+              40–60%
+            </p>
+            <p className="mt-2 text-sm text-muted">Faster environment creation via CloudFormation</p>
+          </div>
+
+          <span className="mt-4 inline-flex w-fit rounded-[6px] border border-line bg-bg px-2.5 py-1 font-mono text-[0.7rem] text-muted">
+            EKS / CloudFormation
+          </span>
+        </Link>
+
+        {/* Row 3: Personal Lab Launchpad */}
+        {personalTasks.map((t) => {
+          const shortName = t.meta.title.split(":")[0];
+          const sub = LAB_SUBTITLES[t.meta.taskId] ?? discipline(t);
+          return (
+            <Link
+              key={t.meta.taskId}
+              href={`/work/${t.meta.slug}/`}
+              className="bento-tile bento-tile-link group flex items-center gap-4 px-5 py-4"
+            >
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-line bg-bg text-muted transition-colors group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-link">
+                <LabIcon id={t.meta.taskId} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-ink transition-colors group-hover:text-link">{shortName}</p>
+                <p className="truncate text-xs text-muted">{sub}</p>
+              </div>
+              <span aria-hidden="true" className="shrink-0 text-sm text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-link">
+                ↗
+              </span>
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* INTERACTIVE PROJECTS WORKBENCH */}
+      <section id="projects" aria-label="Projects workbench" className="mt-10 scroll-mt-20">
+        <ProjectsMatrix items={matrixItems} disciplines={getDisciplines().map((d) => d.name)} />
+      </section>
+
+      {/* EXPERIENCE (2x2 Bento Capability Tiles) */}
+      <section id="experience" aria-label="Experience" className="mt-20 scroll-mt-20">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">Experience</h2>
+          <p className="font-mono text-xs text-muted tabular">
+            <span className="font-medium text-ink">{p.role}</span> · {p.company} · {p.period}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          {p.groups.map((g) => (
+            <div key={g.name} className="bento-tile p-6 sm:p-7">
+              <h3 className="text-sm font-semibold text-link">{g.name}</h3>
+              <ul className="mt-4 divide-y divide-line">
+                {g.items.map((it) => (
+                  <li key={it.lead} className="py-3 first:pt-0 last:pb-0">
+                    <p className="text-sm font-semibold text-ink">{it.lead}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{it.text}</p>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#work" className={PRIMARY}>Explore work</a>
-                <a href={RESUME_URL} className={SECONDARY}>Download resume</a>
-              </div>
-
-              <p className="mt-5 font-mono text-xs text-muted tabular">
-                {p.years} yrs · {p.role} · {p.company} · {enterpriseCount} enterprise + {personalTasks.length} personal
-              </p>
             </div>
-
-            <div>
-              <ArchitectureTopology nodes={topologyNodes} />
-            </div>
-          </div>
-
-          {/* Quick bottom strip of top 3 measured case studies */}
-          {lead && (
-            <div className="mt-10 grid gap-3 border-t border-line pt-6 md:grid-cols-3">
-              {[lead, ...restFeatured.slice(0, 2)].map((t, idx) => (
-                <Link
-                  key={t.meta.taskId}
-                  href={`/work/${t.meta.slug}/`}
-                  className="group flex items-center justify-between gap-3 rounded-[3px] border border-line bg-surface px-4 py-3 transition-colors hover:border-line-strong hover:bg-surface-2"
-                >
-                  <div className="min-w-0">
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-muted tabular">
-                      0{idx + 1} / {discipline(t)}
-                    </span>
-                    <span className="mt-0.5 block text-xs font-medium leading-snug text-ink transition-colors group-hover:text-link">
-                      {leadMetric(t)}
-                    </span>
-                  </div>
-                  <span aria-hidden="true" className="shrink-0 font-mono text-xs text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-link">
-                    &rarr;
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
       </section>
 
-      {/* 2. PERSONAL LAB SHOWCASE (Cartographer, StakeWake, AEGIS) */}
-      {personalTasks.length > 0 && (
-        <section id="lab" aria-label="Personal Lab shipped projects" className="band bg-surface/40">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h2 className={H2}>Personal Lab</h2>
-                <p className="mt-2 max-w-2xl text-muted">
-                  Independent tools and applications designed, built, and operated outside client work.
-                </p>
-              </div>
-              <span className="font-mono text-xs uppercase tracking-[0.08em] text-verified tabular">
-                <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-verified align-middle" aria-hidden="true" />
-                {personalTasks.length} shipped projects
-              </span>
-            </div>
+      {/* SKILLS & PROOF */}
+      <section id="skills" aria-label="Skills and proof" className="mt-20 scroll-mt-20">
+        <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">Skills &amp; proof</h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted">
+          Core engineering strengths tied directly to measured delivery, beside the active stack.
+        </p>
 
-            <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-3">
-              {personalTasks.map((t) => {
-                const shortName = t.meta.title.split(":")[0];
-                return (
-                  <article key={t.meta.taskId} className="group flex flex-col bg-bg p-6 transition-colors hover:bg-surface">
-                    <div className="flex items-center justify-between gap-2 font-mono text-[0.7rem]">
-                      <span className="tabular text-muted">{t.meta.taskId}</span>
-                      <span className="uppercase tracking-[0.08em] text-verified">Personal</span>
-                    </div>
-                    <h3 className="mt-4 text-xl font-semibold text-ink">
-                      <Link href={`/work/${t.meta.slug}/`} className="transition-colors hover:text-link">
-                        {shortName}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-muted">
-                      {t.meta.title.includes(":") ? t.meta.title.split(":").slice(1).join(":").trim() : discipline(t)}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted">{t.meta.oneLineSummary}</p>
+        <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+          <ul className="bento-tile divide-y divide-line px-6 py-2">
+            {p.core.map((c) => (
+              <li key={c.name} className="grid gap-1 py-3.5 sm:grid-cols-[13.5rem_1fr] sm:gap-5">
+                <span className="text-sm font-semibold text-ink">{c.name}</span>
+                <span className="text-sm leading-relaxed text-muted">{c.proof}</span>
+              </li>
+            ))}
+          </ul>
 
-                    <div className="mt-auto pt-6">
-                      <div className="mb-4 flex flex-wrap gap-1.5">
-                        {(t.sections.tools ?? []).slice(0, 5).map((tool) => (
-                          <span
-                            key={tool}
-                            className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.66rem] text-muted"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
-                        <Link
-                          href={`/work/${t.meta.slug}/`}
-                          className="font-mono text-xs font-medium text-link hover:underline"
-                        >
-                          Case study &rarr;
-                        </Link>
-                        {t.meta.links && t.meta.links.length > 0 && (
-                          <div className="flex items-center gap-3">
-                            {t.meta.links.map((l) => (
-                              <a
-                                key={l.url}
-                                href={l.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-mono text-[0.7rem] text-muted transition-colors hover:text-ink"
-                              >
-                                {l.label} ↗
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 3. SELECTED WORK (FEATURED 5) */}
-      <section id="work" aria-label="Selected work" className="band">
-        <div className="mx-auto max-w-7xl">
-          <h2 className={H2}>Selected work</h2>
-          <p className="mt-2 max-w-2xl text-muted">
-            AI engineering, performance optimization, and platform automation — each backed by measured outcomes.
-          </p>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-8">
-            {lead && (
-              <Link
-                href={`/work/${lead.meta.slug}/`}
-                className="group flex flex-col border border-line-strong bg-surface p-7 transition-colors hover:border-accent md:p-9"
-              >
-                <div className="flex items-center justify-between gap-2 font-mono text-[0.7rem] text-muted">
-                  <span className="tabular">{lead.meta.taskId}</span>
-                  <span className="uppercase tracking-[0.08em] text-link">Lead result</span>
-                </div>
-                <p className="mt-6 text-balance text-3xl font-bold leading-[1.08] tracking-tight text-ink tabular md:text-[2.65rem]">
-                  {leadMetric(lead)}
-                </p>
-                <h3 className="mt-5 text-lg font-medium text-ink transition-colors group-hover:text-link">
-                  {lead.meta.title}
-                </h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{lead.meta.oneLineSummary}</p>
-
-                <div className="mt-auto flex flex-wrap items-center gap-2 pt-8">
-                  {(lead.sections.tools ?? []).slice(0, 4).map((x) => (
+          <dl className="bento-tile space-y-4 p-6">
+            {p.skills.map((c) => (
+              <div key={c.area} className="border-b border-line pb-3.5 last:border-b-0 last:pb-0">
+                <dt className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em] text-muted">
+                  {c.area}
+                </dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {c.items.map((x) => (
                     <span
                       key={x}
-                      className="rounded-[2px] border border-line bg-bg px-2 py-0.5 font-mono text-[0.68rem] text-muted"
+                      className="rounded-[6px] border border-line bg-bg px-2.5 py-0.5 font-mono text-[0.72rem] text-ink"
                     >
                       {x}
                     </span>
                   ))}
-                  <span className="ml-auto font-mono text-xs font-medium text-link">
-                    Read case study <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
-                  </span>
-                </div>
-              </Link>
-            )}
-
-            <ul className="divide-y divide-line border border-line bg-bg">
-              {restFeatured.map((t) => (
-                <li key={t.meta.taskId}>
-                  <Link
-                    href={`/work/${t.meta.slug}/`}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-5 transition-colors hover:bg-surface"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-mono text-[0.68rem] text-muted tabular">
-                        {t.meta.taskId} · {discipline(t)}
-                      </span>
-                      <span className="mt-1 block text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-link">
-                        {leadMetric(t)}
-                      </span>
-                      <span className="mt-1 block truncate text-sm text-muted">{t.meta.title}</span>
-                    </div>
-                    <span aria-hidden="true" className="font-mono text-sm text-muted transition-all group-hover:translate-x-1 group-hover:text-link">
-                      &rarr;
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* 4. ALL 29 PROJECTS MATRIX */}
-      <section id="projects" aria-label="All projects" className="band bg-surface/40">
-        <div className="mx-auto max-w-7xl">
-          <h2 className={H2}>All {tasks.length} projects</h2>
-          <p className="mt-2 max-w-2xl text-muted">
-            Generated directly from repository Markdown task files. Filter by origin, discipline, or tool, or switch between Grid and List.
-          </p>
-          <div className="mt-8">
-            <ProjectsMatrix items={matrixItems} disciplines={getDisciplines().map((d) => d.name)} />
+      {/* ABOUT, EDUCATION & LANGUAGES */}
+      <section id="about" aria-label="About and education" className="mt-20 grid gap-4 scroll-mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="bento-tile p-6 sm:p-8">
+          <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-ink">About</h2>
+          <div className="mt-4 max-w-[66ch] space-y-4 text-sm leading-relaxed">
+            {paragraphs.map((t, i) => (
+              <p key={i} className={i === 0 ? "text-base text-ink" : "text-muted"}>
+                {t}
+              </p>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* 5. EXPERIENCE CAPABILITY LEDGER */}
-      <section id="experience" aria-label="Experience" className="band">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col gap-2 border-b border-line pb-6 md:flex-row md:items-baseline md:justify-between">
-            <h2 className={H2}>Experience</h2>
-            <p className="font-mono text-xs text-muted tabular">
-              <span className="text-ink">{p.role}</span> · {p.company} · {p.period}
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-2">
-            {p.groups.map((g) => (
-              <div key={g.name} className="bg-bg p-6 md:p-8">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-link">
-                  {g.name}
-                </h3>
-                <ul className="mt-5 divide-y divide-line">
-                  {g.items.map((it) => (
-                    <li key={it.lead} className="py-3.5 first:pt-0 last:pb-0">
-                      <p className="font-semibold text-ink">{it.lead}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">{it.text}</p>
-                    </li>
-                  ))}
-                </ul>
+          <div className="mt-6 grid gap-3 border-t border-line pt-5 sm:grid-cols-3">
+            {p.focus.map((f) => (
+              <div key={f.name}>
+                <h3 className="text-xs font-semibold text-ink">{f.name}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted">{f.text}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 6. SKILLS & TOOLBOX */}
-      <section id="skills" aria-label="Skills" className="band bg-surface/40">
-        <div className="mx-auto max-w-7xl">
-          <h2 className={H2}>Skills &amp; proof</h2>
-          <p className="mt-2 max-w-2xl text-muted">
-            Core capabilities paired with where each shows up in production, beside the active technical stack.
-          </p>
-
-          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
-            <ul className="divide-y divide-line border-y border-line">
-              {p.core.map((c) => (
-                <li key={c.name} className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                  <h3 className="font-semibold text-ink">{c.name}</h3>
-                  <p className="text-sm leading-relaxed text-muted">{c.proof}</p>
+        <div className="flex flex-col gap-4">
+          <div className="bento-tile flex-1 p-6">
+            <h2 className="text-sm font-semibold text-link">Education</h2>
+            <ol className="mt-4 divide-y divide-line">
+              {p.education.map((e) => (
+                <li key={e.school} className="py-3 first:pt-0 last:pb-0">
+                  <p className="font-mono text-[0.7rem] text-muted tabular">{e.period}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink">{e.degree}</p>
+                  <p className="text-xs text-muted">{e.school}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="bento-tile p-6">
+            <h2 className="text-sm font-semibold text-link">Languages</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {p.languages.map((l) => (
+                <li key={l.name} className="rounded-full border border-line bg-bg px-3 py-1 text-xs text-muted">
+                  <span className="font-medium text-ink">{l.name}</span> · {l.level}
                 </li>
               ))}
             </ul>
-
-            <dl className="space-y-5">
-              {p.skills.map((c) => (
-                <div key={c.area} className="border-b border-line pb-4 last:border-b-0">
-                  <dt className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">{c.area}</dt>
-                  <dd className="mt-2.5 flex flex-wrap gap-1.5">
-                    {c.items.map((x) => (
-                      <span
-                        key={x}
-                        className="rounded-[2px] border border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink transition-colors hover:border-link hover:text-link"
-                      >
-                        {x}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>
 
-      {/* 7. ABOUT, EDUCATION & LANGUAGES */}
-      <section id="about" aria-label="About and education" className="band">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+      {/* CONTACT CLOSE */}
+      <section id="contact" aria-label="Contact" className="mt-16 scroll-mt-20">
+        <div className="bento-tile flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className={H2}>About</h2>
-            <div className="mt-6 max-w-[68ch] space-y-5">
-              {paragraphs.map((t, i) => (
-                <p key={i} className={i === 0 ? "text-lg leading-relaxed text-ink" : "leading-relaxed text-muted"}>
-                  {t}
-                </p>
-              ))}
-            </div>
-
-            <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-3">
-              {p.focus.map((f) => (
-                <div key={f.name} className="bg-surface p-4">
-                  <h3 className="text-sm font-semibold text-ink">{f.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{f.text}</p>
-                </div>
-              ))}
-            </div>
+            <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-ink">
+              Let&apos;s build something reliable.
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-muted">
+              Open to backend, platform, AI engineering, and DevOps conversations · {p.location}.
+            </p>
+            <a href={`mailto:${p.email}`} className="mt-4 inline-block font-mono text-base font-medium text-link hover:underline">
+              {p.email}
+            </a>
           </div>
-
-          <div className="space-y-8">
-            <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-link">Education</h3>
-              <ol className="mt-4 divide-y divide-line border-y border-line">
-                {p.education.map((e) => (
-                  <li key={e.school} className="py-4">
-                    <p className="font-mono text-xs text-muted tabular">{e.period}</p>
-                    <p className="mt-1 font-semibold text-ink">{e.degree}</p>
-                    <p className="mt-0.5 text-sm text-muted">{e.school}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-link">Languages</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {p.languages.map((l) => (
-                  <li
-                    key={l.name}
-                    className="rounded-[2px] border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted"
-                  >
-                    <span className="text-ink">{l.name}</span> · {l.level}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. CONTACT CLOSE */}
-      <section id="contact" aria-label="Contact" className="band bg-surface/50">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-                Let&apos;s build something reliable.
-              </h2>
-              <p className="mt-4 text-lg text-muted">
-                Open to conversations about backend, platform, AI engineering, and DevOps roles.
-              </p>
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={RESUME_URL}
+              className="inline-flex h-10 items-center gap-1.5 rounded-[9px] bg-accent px-5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"
+            >
+              Download resume ↗
+            </a>
+            {p.links.map((l) => (
               <a
-                href={`mailto:${p.email}`}
-                className="mt-6 inline-block break-all font-mono text-xl font-medium text-link hover:underline md:text-2xl"
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center rounded-[9px] border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-2"
               >
-                {p.email}
+                {l.label} ↗
               </a>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a href={RESUME_URL} className={PRIMARY}>Download resume</a>
-              {p.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-                  {l.label} ↗
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-14 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-            <span>{p.location}</span>
-            <span>Every project on this site is generated from a Markdown task file.</span>
+            ))}
           </div>
         </div>
       </section>

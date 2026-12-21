@@ -6,9 +6,7 @@ export const RESUME_URL = `${BASE_PATH}/resume/vishal-rai-resume.pdf`;
 
 // Top-level sections on the home page, in order.
 export const SCENES = [
-  { id: "topology", label: "Overview & Topology" },
-  { id: "work", label: "Selected work" },
-  { id: "lab", label: "Personal lab" },
+  { id: "overview", label: "Overview" },
   { id: "projects", label: "All projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
