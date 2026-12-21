@@ -327,6 +327,24 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col gap-4">
+          {p.achievements && p.achievements.length > 0 && (
+            <div className="bento-tile border-verified-line bg-verified-soft/35 p-6">
+              <h2 className="text-sm font-semibold text-verified">Achievements &amp; Recognition</h2>
+              <ul className="mt-4 divide-y divide-verified-line/70">
+                {p.achievements.map((a) => (
+                  <li key={`${a.title}-${a.period}`} className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-ink">{a.title}</p>
+                      <span className="font-mono text-[0.68rem] text-verified tabular">{a.period}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium text-muted">{a.issuer}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-ink/90">{a.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="bento-tile flex-1 p-6">
             <h2 className="text-sm font-semibold text-link">Education</h2>
             <ol className="mt-4 divide-y divide-line">

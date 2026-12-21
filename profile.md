@@ -113,6 +113,12 @@ education:
     degree: WBBHSE (Class 12th equivalent)
     period: 2017 - 2019
 
+achievements:
+  - title: Shining Star Award
+    issuer: NRIFT India Pvt Ltd
+    period: Q1 FY 2024-25 · Aug 2024
+    text: Recognized for outstanding contribution, rapidly mastering AWS CloudFormation, launching a cloud environment with Infrastructure as Code, and meeting delivery timelines.
+
 languages:
   - name: English
     level: Professional

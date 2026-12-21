@@ -66,6 +66,7 @@ function model(v: Variant) {
       groups: long ? (role.long ?? []) : role.short ? [{ group: "", bullets: role.short }] : [],
     })),
     results: long ? r.results : [],
+    achievements: p.achievements ?? [],
     projects: (r.projects ?? []).map((pr) => ({ name: pr.name, text: long ? pr.long : pr.short })),
     education: long ? p.education : p.education.slice(0, 1),
   };
@@ -128,6 +129,7 @@ ${role.groups.map((g) => `${g.group ? `<p class="group">${esc(g.group)}</p>` : "
   .join("")}
 ${m.results.length ? `<h2>Key Results</h2><ul>${m.results.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 ${m.projects.length ? `<h2>Personal Projects</h2><ul>${m.projects.map((pr) => `<li><b>${esc(pr.name)}:</b> ${esc(pr.text)}</li>`).join("")}</ul>` : ""}
+${m.achievements.length ? `<h2>Achievements &amp; Recognition</h2><ul>${m.achievements.map((a) => `<li><b>${esc(a.title)} (${esc(a.period)})</b> — ${esc(a.issuer)}: ${esc(a.text)}</li>`).join("")}</ul>` : ""}
 
 <h2>Education</h2>
 ${m.education.map((e) => `<div class="row"><p><b>${esc(e.degree)}</b>, ${esc(e.school)}</p><span class="muted">${esc(e.period)}</span></div>`).join("")}
@@ -186,6 +188,7 @@ function docx(v: Variant) {
     ]),
     ...(m.results.length ? [heading("Key Results"), ...m.results.map(bullet)] : []),
     ...(m.projects.length ? [heading("Personal Projects"), ...m.projects.map((pr) => new Paragraph({ bullet: { level: 0 }, spacing: { after: 30 }, children: [run(`${pr.name}: `, { bold: true }), run(pr.text)] }))] : []),
+    ...(m.achievements.length ? [heading("Achievements & Recognition"), ...m.achievements.map((a) => new Paragraph({ bullet: { level: 0 }, spacing: { after: 30 }, children: [run(`${a.title} (${a.period}) — ${a.issuer}: `, { bold: true }), run(a.text)] }))] : []),
     heading("Education"),
     ...m.education.map((e) => dated([run(e.degree, { bold: true }), run(`, ${e.school}`)], e.period)),
     heading("Languages"),

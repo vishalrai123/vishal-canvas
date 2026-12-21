@@ -52,6 +52,7 @@ export interface Profile {
   core: { name: string; proof: string }[];
   skills: { area: string; items: string[] }[];
   education: { school: string; degree: string; period: string }[];
+  achievements?: { title: string; issuer: string; period: string; text: string }[];
   languages: { name: string; level: string }[];
   summary: string;
 }

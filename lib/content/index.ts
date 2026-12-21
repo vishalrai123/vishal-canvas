@@ -111,6 +111,7 @@ const ProfileSchema = z.object({
   core: z.array(z.object({ name: z.string(), proof: z.string() })),
   skills: z.array(z.object({ area: z.string(), items: z.array(z.string()) })),
   education: z.array(z.object({ school: z.string(), degree: z.string(), period: z.string() })),
+  achievements: z.array(z.object({ title: z.string(), issuer: z.string(), period: z.string(), text: z.string() })).optional(),
   languages: z.array(z.object({ name: z.string(), level: z.string() })),
 });
 
