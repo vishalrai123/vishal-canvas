@@ -78,10 +78,6 @@ roles:
           - Built a widget and workspace data-visualization framework on SlickGrid and chart libraries, kept current by Logstash-based change data capture.
           - Centralized JasperReports and FineReport servers with distributed, highly available execution, processing bulk reports 30% faster.
           - Automated JUnit generation for a legacy monolith with Mockito after evaluating Randoop, EvoSuite, Amazon Q Developer and Diffblue Cover.
-  - title: Associate Software Engineer Intern
-    company: NRIFT India Pvt Ltd
-    location: Kolkata, India
-    period: Oct 2022 - May 2023
 
 results:
   - Over 65% less migration and testing effort moving financial job charts to XyOps.
