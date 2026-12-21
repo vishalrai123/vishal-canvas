@@ -21,9 +21,9 @@ skills:
   - area: Observability & Performance
     items: Prometheus, Grafana, OpenTelemetry, ELK Stack, Gatling
   - area: AI Engineering
-    items: MCP servers, Claude Code, AI agent skills
+    items: MCP servers, Claude Code, AI agent skills, Gemini Live
   - area: Frontend & Testing
-    items: React, Module Federation, JUnit, Mockito
+    items: Next.js, React, Module Federation, Playwright, JUnit, Mockito
 
 roles:
   - title: Associate Software Developer
@@ -41,14 +41,14 @@ roles:
       - Upgraded the framework to Spring Boot 4 with AI agent skills, cutting upgrade effort by 60%, and migrated financial job charts from job2do and JS7 to XyOps, cutting migration and testing effort by over 65%.
       - Built two MCP servers adopted across the organization and Python release tooling for scoping, change reconciliation and fix-version promotion.
       - Load-tested the framework with Gatling and removed waste on the same hardware, cutting p95 latency at 200 users from 1.27 s to 0.034 s and CPU from 98% to 50%, then moved it to JDK 25 LTS with the AOT cache.
-      - Built a reusable Gatling load-testing framework with a CLI and CI gate, and an MCP-driven Liquibase adoption kit for four database vendors that converted 1,000+ changesets with 100% accuracy.
+      - Built a reusable Gatling load-testing framework with a CLI, CI gate and JMeter-to-Gatling conversion, plus an MCP-driven Liquibase adoption kit converting 13,347 Oracle changesets with zero failures.
       - Integrated switchable Grafana and ELK observability stacks and distributed report execution that processes bulk reports 30% faster.
     long:
       - group: Backend & Microservice Frameworks
         bullets:
           - Implemented menu- and action-level authentication and authorization on an in-house authorization server and Auth0, using Spring Security, JWT, role-derived authorities and an ordered security filter chain.
           - Designed multi-tenancy into the framework, with tenant context, automatic data segregation and tenant-scoped access control inherited by every adopting application.
-          - Built a reusable Spring Batch framework where a batch is wired with one descriptor, with multi-entity output, post-job hooks, restart of only failed partitions and distributed execution through remote partitioning; 481 unit tests.
+          - Built a reusable Spring Batch framework (single-descriptor wiring, multi-entity output, post-job hooks, failed-partition restart, remote partitioning); 481 unit tests (94% line, 85% branch).
           - Load-tested the framework with Gatling and removed waste on the same hardware, cutting p95 latency at 200 users from 1.27 s to 0.034 s, errors to zero and CPU from 98% to 50%, and halving build time.
           - Upgraded the framework and its applications from JDK 21 to JDK 25 LTS with the AOT cache, timeout budgets and hardened messaging, cutting p95 latency by 84% and start-up time by 29%.
           - Built an API gateway with custom filters and Redis-backed rate limiting by IP, user and API, Consul service discovery and Resilience4j circuit breaking.
@@ -66,12 +66,12 @@ roles:
       - group: Automation, Release & AI Engineering
         bullets:
           - Led the proof of concept and production adoption of Liquibase across a monolith and microservices, with Maven archetypes for new services, gated migrations and two-tier (feature and release) rollback.
-          - Built an MCP-driven, AI-assisted Liquibase adoption kit for PostgreSQL, Oracle, SQL Server and MySQL that adopts live schemas safely, converting 1,000+ changesets with 100% accuracy.
-          - Built a reusable load-testing framework (Gatling library, Python evidence scripts, CLI and CI gate with JUnit and Jenkins) for HTTP, JMS, Kafka, STOMP push and async-job load.
+          - Built an MCP-driven Liquibase adoption kit (PostgreSQL, Oracle, SQL Server, MySQL); validated 32 Oracle releases, 190 scripts and 13,347 changesets with zero failures (2,160 per-table files, zero diffs).
+          - Built a reusable Gatling load-testing framework (library, Python scripts, CLI, CI gate, JMeter-to-Gatling conversion) for HTTP, JMS, Kafka, STOMP push and async-job load.
           - Built Python release tooling for release scoping across code bases, approved-versus-committed change reconciliation and fix-version promotion, plus daily job anomaly reports.
           - Upgraded the framework to Spring Boot 4 using AI agent skills, cutting upgrade effort by 60%, and migrated its workflow engine from Camunda to Operaton.
           - Migrated financial job charts from job2do and JS7 to XyOps using AI skills and agent-driven runs, cutting migration and testing effort by over 65%, and built a highly available XyOps scheduler.
-          - Built two MCP servers adopted organization-wide, behind a shared gateway with directory-based authentication, and a five-stage agentic development lifecycle with human checkpoints.
+          - Built two org-wide MCP servers (scheduler tool defs cut 83%, 31 to 6; 8 charts and 1,502 rows validated) and a five-stage agentic development lifecycle with human checkpoints.
       - group: Frontend, Reporting & Quality
         bullets:
           - Contributed to migrating an Angular monolithic frontend to a React micro-frontend framework on Module Federation, and set up Nexus, ECR and GitLab package registries for frontend artifacts.

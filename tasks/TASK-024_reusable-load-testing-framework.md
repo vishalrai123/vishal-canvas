@@ -38,7 +38,8 @@ The load-testing rig I built for the microservice framework worked, but it was t
 5. **CLI** — A command-line tool with init, run, matrix (two-pass A/B), compare, doctor (pre-flight checks), discover (finds endpoints, authentication, ports, messaging and UI calls in a codebase) and gate.
 6. **CI gate** — The gate judges a smoke run plus criteria and baselines, exits 0, 1 or 2, writes a JUnit report and a Markdown report, and ships with a Jenkins pipeline.
 7. **AI skills** — Packaged onboarding, scenario authoring and review skills as a Claude Code plugin, so an assistant sets a project up and the CLI does the testing.
-8. **Real onboarding** — Onboarded a second application on a test VM from the README alone, then streamlined the flow further with the CLI and the AI skills.
+8. **JMeter-to-Gatling conversion** — Added automatic conversion of existing JMeter test plans into Gatling workloads, validated to match JMeter on request counts and success rates.
+9. **Real onboarding** — Onboarded a second application on a test VM from the README alone, then streamlined the flow further with the CLI and the AI skills.
 
 ## 5. Tools & Technologies
 
@@ -62,6 +63,7 @@ The load-testing rig I built for the microservice framework worked, but it was t
 - An unattended CI gate with JUnit output and a Jenkins pipeline.
 - Message, push, job and backlog-drain load testing alongside HTTP.
 - AI skills that onboard a project and write its first scenarios.
+- Automatic conversion of JMeter test plans to Gatling workloads, matching JMeter on request counts and success rates.
 
 **Value delivered:**
 
@@ -80,6 +82,7 @@ The load-testing rig I built for the microservice framework worked, but it was t
 ## 9. Resume-Ready Highlights
 
 - Built a reusable Gatling load-testing framework (Java library, Python evidence scripts and a CLI) covering HTTP, JMS, Kafka, STOMP push and async-job load, with five authentication modes.
+- Added automatic conversion of JMeter plans to Gatling workloads, matching JMeter on request counts and success rates.
 - Added an unattended CI gate with fixed exit codes, JUnit reports and a Jenkins pipeline, plus AI skills for project onboarding and scenario authoring.
 - Onboarded a second application end to end and raised its message drain rate over 20x by pinpointing the polling ceiling.
 

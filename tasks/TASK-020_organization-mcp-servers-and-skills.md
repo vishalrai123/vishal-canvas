@@ -39,11 +39,11 @@ AI coding agents become far more useful when they can act on the organization's 
 3. **Shared hosting and sign-in** — Deployed both behind a common gateway with directory-based authentication, so the organization shares one deployment with per-user credentials passed per request and nothing stored on the server.
 4. **Deployment skills** — Created skills for deploying the microservice application with Docker on DEV and SIT VMs, so an agent can carry out a full deployment.
 5. **Data migration skills** — Created skills for migrating Elasticsearch data, job data and vector-database container data, shortening migration time.
-6. **Packaging and documentation** — Wrote setup guides for running the servers locally, behind the gateway and on a fresh VM.
+6. **Packaging and documentation** — Wrote setup guides for running the servers locally, behind the gateway and on a fresh VM, and published roughly 40 wiki documentation pages spanning benchmarks, developer guides, validation reports and flow diagrams.
 7. **More engineering tools** — Extended the engineering server to the full issue lifecycle (create, assign, comment, link, attach, watch, sprint, field metadata), Git repository browsing and merge-request tools that work without a local clone, attachment and wiki-attachment downloads delivered through single-use links with checksums, and sessions that survive idle time.
 8. **Agent memory and diagrams** — Added a task journal that records plans, analysis, evidence and decisions on the issue itself as the agent's memory, and generation of draw.io flow diagrams from a short flowchart spec for wiki pages.
 9. **Hardened gateway** — Built the shared gateway as nginx with TLS and directory authentication through an auth-request service, signed browser sessions, a race-free account-lockout guard aware of directory policy, role groups passed to the servers, and product-styled sign-in pages.
-10. **Multi-target scheduling server** — Reworked the scheduling server for several scheduler targets with per-user keys bound to the sign-in, replaced its tool list with a few intent-level tools split into read and write, added per-call metrics and a token-cost evaluation, and verified it on a stub test platform that never touches the real estate, including a campaign driver that respects the scheduler's launch-rate limit.
+10. **Multi-target scheduling server** — Reworked the scheduling server for several scheduler targets with per-user keys bound to the sign-in, replaced its tool list with 6 intent-level tools split into read and write (down from 31 tools), added per-call metrics and a token-cost evaluation, and verified it on a stub test platform plus 8 real charts and 1,502 rows with zero differences, including a campaign driver that respects the scheduler's launch-rate limit.
 
 ## 5. Tools & Technologies
 
@@ -73,7 +73,8 @@ AI coding agents become far more useful when they can act on the organization's 
 
 **Value delivered:**
 
-- Scheduling tool schemas cut by 83% (22,355 to 3,762 bytes), lowering the context cost of every agent call.
+- Scheduling tool schemas cut by 83% (31 tools down to 6; 22,355 to 3,762 bytes), lowering the context cost of every agent call.
+- Validated job-scheduler chart authoring and operations across 8 charts and 1,502 rows with zero differences.
 - Everyday engineering tasks completed from within the AI agent.
 - Faster deployments and migrations.
 - Consistent procedures that do not depend on one person's knowledge.
@@ -92,11 +93,11 @@ AI coding agents become far more useful when they can act on the organization's 
 - Built two MCP servers adopted organization-wide, covering issue tracking, wiki, Git hosting and job-scheduling workflows.
 - Deployed them behind a shared nginx TLS gateway with LDAP authentication, signed sessions and per-request credentials.
 - Added issue-journal agent memory, draw.io diagram generation and Git and attachment tools to the engineering server.
-- Reworked the job-scheduling server for multiple schedulers with per-user keys and intent-level tools, cutting tool schemas by 83%.
+- Reworked the job-scheduling server for multiple schedulers with per-user keys and intent-level tools, cutting tool definitions by 83% (31 tools down to 6) and validating 8 charts and 1,502 rows with zero differences.
 - Created skills for agentic Docker deployment on DEV and SIT VMs and for migrating Elasticsearch, job and vector-database container data.
 
 ## 10. Full Task Summary
 
 I built two MCP servers that the entire organization uses in its day-to-day work: one covering issue tracking, documentation and merge request workflows, the other covering job-scheduling migration, execution and recovery. Both run behind a shared gateway with directory-based authentication. I also created skills that let an AI agent deploy the microservice application with Docker on DEV and SIT VMs and migrate Elasticsearch, job and vector-database container data, speeding up deployment and migration.
 
-I later extended both servers: the engineering server gained the full issue lifecycle, Git repository and attachment tools, an issue journal that serves as durable agent memory and draw.io diagram generation, and the scheduling server became multi-target with per-user keys and intent-level tools that cut its schema size by 83%.
+I later extended both servers: the engineering server gained the full issue lifecycle, Git repository and attachment tools, an issue journal that serves as durable agent memory and draw.io diagram generation, and the scheduling server became multi-target with per-user keys and intent-level tools that cut tool definitions by 83% (31 tools down to 6) with zero differences across 8 validated charts and 1,502 rows.

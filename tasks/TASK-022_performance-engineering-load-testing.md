@@ -35,12 +35,12 @@ The organization's Spring Boot microservice framework is the base on which proje
 
 1. **Optimization plan** — Audited the framework, its UI and its configuration and wrote a phased optimization plan: local configuration quick wins, Hibernate batch fetching, a virtual-threads trial, fewer UI polls and refetches with a faster first render, slimmer images, and smaller dependency trees (one service dropped an unused library worth 154 MB).
 2. **Build and deployment optimization** — Applied the plan locally and on the Docker VM: layered JRE images, leaner jars, tuned Maven and Docker builds, and parallel deployment steps.
-3. **Load-test plan and rig** — Agreed targets, SLOs and the workload mix in a phased plan, then built a Gatling project with real Keycloak logins and a user journey across every screen with think time and background polls.
+3. **Load-test plan and rig** — Agreed targets, SLOs and the workload mix in a 10-phase Gatling load-testing programme (SLOs, test data, bottleneck discovery, endurance soak, scaling and nightly CI runs), then built a Gatling project with real Keycloak logins and a user journey across every screen with think time and background polls.
 4. **Baseline and low-hanging fruit** — Measured the baseline, then removed the obvious waste found under load.
 5. **Targeted fixes** — Cached the security context per identity and batched access-log writes, the two hottest paths.
 6. **Deeper optimizations** — Made Camel health checks asynchronous; gave Feign clients correct error statuses, safe retries, per-target circuit breakers and an edge header strip; cached link-authorization lookups on the role and user screens; added Class Data Sharing archives to the backend images; and fixed virtual-thread pinning before re-testing. Each was a separate change, benchmarked before and after.
 7. **Idle memory** — On a 16 GB developer machine, right-sized every service heap to the VM values, tuned the heaps of Elasticsearch, ActiveMQ, ZooKeeper and Keycloak, switched local services to Serial GC with heap release, and profiled each process with native memory tracking.
-8. **Evidence and documentation** — Kept raw run data and a before/after ledger for every step, and published the plan, research notes and a results summary on the team wiki.
+8. **Evidence and documentation** — Kept raw run data and a before/after ledger for every step, wired nightly CI regression runs, and published the plan, research notes, benchmarks and results summary on the team wiki.
 
 ## 5. Tools & Technologies
 

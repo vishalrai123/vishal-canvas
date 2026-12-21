@@ -37,7 +37,7 @@ After the performance work on the microservice framework, the next step was the 
 4. **AOT cache** — Replaced the dynamic CDS archive with the JDK 25 AOT cache, with a longer stop grace period so the cache is written on shutdown.
 5. **Screen optimizations** — Removed unused dropdowns from the role and user screens, cached the rest per role set and turned off open-session-in-view so no connection is held over remote hops.
 6. **Resilience and timeouts** — Configured a resilience registry for Feign clients, a per-target timeout budget, a 45 s gateway default with 130 s only for report and AI routes, and bounded UI proxy timeouts; added per-target bulkheads ready for virtual threads.
-7. **Rollout** — Consolidated the work into one branch per repository, rebased cleanly, redeployed the whole stack (framework, two dependent applications and three micro-frontends, including two newly imported extension UIs on service discovery), verified real-user journeys in a headless browser and delivered it as one coordinated release.
+7. **Runtime hardening and rollout** — Hardened the gateway WebSocket path against a Netty direct-memory leak, prevented duplicate report executions that stressed downstream services and resolved PostgreSQL grid-filter errors. Consolidated the work into one branch per repository, rebased cleanly, redeployed the whole stack (framework, two dependent applications and three micro-frontends, including two newly imported extension UIs on service discovery), verified real-user journeys in a headless browser and delivered it as one coordinated release.
 
 ## 5. Tools & Technologies
 

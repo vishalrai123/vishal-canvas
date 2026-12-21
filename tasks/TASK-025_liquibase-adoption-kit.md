@@ -6,8 +6,8 @@ tags: [liquibase, database-migration, oracle, postgresql, sql-server, mysql, pyt
 role: "DevOps & Database Automation Engineer"
 period: "Nov 2026 – Dec 2026"
 featured: 3
-impact: "1,000+ changesets converted with 100% accuracy"
-one_line_summary: "Built an MCP-driven Liquibase adoption kit and AI skill that moves teams from hand-run SQL to versioned migrations on four database vendors, converting 1,000+ changesets with 100% accuracy."
+impact: "13,347 changesets converted with zero failures"
+one_line_summary: "Built an MCP-driven Liquibase adoption kit and AI skill for four database vendors, validating a legacy Oracle history of 32 releases, 190 scripts and 13,347 changesets with zero failures."
 ---
 
 # AI-Assisted Liquibase Adoption Kit for Teams on Hand-Run SQL Scripts
@@ -63,8 +63,8 @@ Having taken Liquibase to production on two platforms, I built a reusable kit an
 
 **Value delivered:**
 
-- 1,000+ changesets converted with 100% accuracy.
-- Replayed schema identical to the hand-deployed one.
+- 32 releases, 190 scripts and 13,347 changesets converted on a legacy Oracle system with zero failures.
+- 2,160 per-table files rebuilding the reference schema with zero differences, completed in about 6 hours of agent time.
 - Script collection that took days of manual searching now runs automatically through MCP.
 
 ## 8. Skills Demonstrated
@@ -77,9 +77,9 @@ Having taken Liquibase to production on two platforms, I built a reusable kit an
 ## 9. Resume-Ready Highlights
 
 - Built an MCP-driven, AI-assisted Liquibase adoption kit that moves teams from hand-run SQL to versioned migrations on PostgreSQL, Oracle, SQL Server and MySQL.
-- Converted 1,000+ changesets of a legacy product with 100% accuracy, with the replayed schema identical to the hand-deployed one.
+- Validated end to end on a legacy Oracle system: 32 releases, 190 scripts and 13,347 changesets with zero failures, and 2,160 per-table files rebuilding the schema with zero differences in about 6 hours of agent time.
 - Automated release-script collection through an MCP server, replacing days of manual searching.
 
 ## 10. Full Task Summary
 
-Many teams still ship database changes as SQL scripts run by hand. I built a kit and an AI skill that collect release scripts through an MCP server, convert them for four database vendors into Liquibase changelogs in the organization's own styles, and adopt live databases safely without re-running a statement. On a long-running legacy product it converted 1,000+ changesets with 100% accuracy, and the replayed schema matched the hand-deployed one exactly. The whole flow runs from one command.
+Many teams still ship database changes as SQL scripts run by hand. I built a kit and an AI skill that collect release scripts through an MCP server, convert them for four database vendors into Liquibase changelogs in the organization's own styles, and adopt live databases safely without re-running a statement. On a long-running legacy Oracle system it converted 32 releases, 190 scripts and 13,347 changesets with zero failures, and 2,160 per-table files rebuilt the schema with zero differences in about 6 hours of agent time. The whole flow runs from one command.

@@ -33,9 +33,9 @@ groups:
       - lead: AI-driven migrations
         text: A Spring Boot 4 upgrade with AI agent skills that cut effort by 60%, and job2do and JS7 job charts migrated to XyOps with over 65% less effort.
       - lead: Liquibase adoption kit
-        text: An MCP-driven, AI-assisted kit that converts hand-run SQL for four database vendors into changelogs and adopts live schemas safely; 1,000+ changesets converted with 100% accuracy.
+        text: An MCP-driven, AI-assisted kit that converts hand-run SQL for four database vendors into changelogs and adopts live schemas safely; validated on 32 Oracle releases, 190 scripts and 13,347 changesets with zero failures.
       - lead: Load-testing framework
-        text: A reusable Gatling framework with a CLI, an unattended CI gate and helpers for HTTP, JMS, Kafka, STOMP push and async-job load.
+        text: A reusable Gatling framework with a CLI, an unattended CI gate, JMeter-to-Gatling conversion and helpers for HTTP, JMS, Kafka, STOMP push and async-job load.
       - lead: Release tooling
         text: Python tools for release scoping, approved-versus-committed change reconciliation and fix-version promotion, plus daily job anomaly reports.
       - lead: Database change management
@@ -47,7 +47,7 @@ groups:
       - lead: Multi-tenancy
         text: Tenant context, automatic tenant data segregation and tenant-scoped access control built into the framework, so every application adopting it is multi-tenant.
       - lead: Spring Batch framework
-        text: Batches wired with one descriptor, automatic restart and rerun handling, and distributed execution through remote partitioning over messaging.
+        text: Batches wired with one descriptor, multi-entity writes, post-job hooks, persistent restart of failed partitions and remote partitioning; 481 unit tests (94% line, 85% branch coverage).
       - lead: Performance engineering
         text: Gatling load testing and same-hardware optimization that cut p95 latency at 200 users from 1.27 s to 0.034 s, then a JDK 25 upgrade with the AOT cache and timeout budgets.
       - lead: Gateway, configuration & notifications
@@ -87,7 +87,7 @@ core:
   - name: Performance Engineering
     proof: Cut p95 latency at 200 users from 1.27 s to 0.034 s on the same hardware.
   - name: Database Release Engineering
-    proof: Liquibase in production, and 1,000+ changesets converted with 100% accuracy.
+    proof: Liquibase in production, and 13,347 legacy Oracle changesets converted with zero failures.
 
 skills:
   - area: Languages
@@ -101,9 +101,9 @@ skills:
   - area: Observability & Performance
     items: [Prometheus, Grafana, OpenTelemetry, ELK Stack, Gatling]
   - area: AI Engineering
-    items: [MCP, Claude Code, AI agent skills]
+    items: [MCP, Claude Code, AI agent skills, Gemini Live, Agent Plugins]
   - area: Frontend & Testing
-    items: [React, Module Federation, JUnit, Mockito]
+    items: [Next.js, React, Module Federation, Playwright, JUnit, Mockito]
 
 education:
   - school: Techno Main Salt Lake
