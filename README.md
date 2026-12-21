@@ -14,6 +14,27 @@ Only files named `TASK-NNN_*.md` are read. Front matter keys: `task_id`, `title`
 
 Write tasks as if a former employer will read them: no internal hostnames, credentials, customer, product or project names. Everything published is public.
 
+## Quarterly update
+
+Once per fiscal quarter, turn a single free-form writeup into validated portfolio updates:
+
+1. Write `intake/writeup_3_26.md` freely (or paste it in chat).
+2. Run `/writeup-to-upd`. Review `intake/upd_3_26.md`, answer open questions, set `status: reviewed`.
+3. Run `/collect-work --upd intake/upd_3_26.md`.
+4. Run `/migrate-work`. Check the diff on branch `content/upd_3_26`.
+5. Approve. Commit, push, deploy.
+
+Fiscal quarters use the calendar year in which the fiscal year starts (`upd_3_26` = Oct – Dec 2026):
+
+| Quarter | Months | `upd_` example |
+|---|---|---|
+| 1 | Apr – Jun | `upd_1_26` |
+| 2 | Jul – Sep | `upd_2_26` |
+| 3 | Oct – Dec | `upd_3_26` |
+| 4 | Jan – Mar | `upd_4_26` |
+
+`intake/` is private and git-ignored; only scrubbed updates under `tasks/`, `profile.md`, and `resume/` are committed.
+
 ## Update your bio or CV details
 
 Edit `profile.md` (name, headline, location, email, links, experience, achievements, education, languages, competencies; the body is the summary). It is validated at build time. Never put a phone number in it: a test fails the build if one appears.

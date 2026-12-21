@@ -14,7 +14,9 @@ branch (`content/<topic>`), show the diff, let the user decide.
 
 ## Step 1: Load the intake
 
-- Folders: `intake/<date>/` that are not under `intake/done/`. Read `INDEX.md`, then each `NN_*.md`.
+- If a matching `intake/upd_*.md` exists (not under `intake/done/`), read it first. Confirm or
+  resolve its `target` and `kind` per stream and any open questions with the owner before writing.
+- Folders: `intake/<date>/` or `intake/upd_<Q>_<FY>/` that are not under `intake/done/`. Read `INDEX.md`, then each `NN_*.md`.
 - Per file, check the front matter (`target`, `proposed_title`, `category`, `tags`, `role`,
   `one_line_summary`) and that the 10 numbered sections exist. Report malformed files and skip them.
 - Re-check each `target` against `tasks/`: if an intake says `new` but an existing task covers the
@@ -81,6 +83,9 @@ application", "a client product", "the test VM"). Keep public technology names.
 - **resume/resume.md**: add or replace bullets in `roles[0].short` (1-page resume) and
   `roles[0].long` groups (2-page CV), and the `skills` lines. Replace weaker bullets rather than
   growing the list: the page counts are enforced.
+- **upd Facts**: if migrating from an `intake/upd_*.md`, also apply its `## Facts` section to
+  `profile.md` and `resume/resume.md`, keeping the same rules (no phone number in `profile.md`;
+  page counts enforced by `npm run resume`).
 
 ## Step 5: Verify
 
@@ -100,8 +105,11 @@ npm run resume
 
 ## Step 6: Hand over
 
-- Move processed folders to `intake/done/<date>/`.
+- For a quarterly update (`upd_<Q>_<FY>`), work on branch `content/upd_<Q>_<FY>`, use commit message
+  prefix `upd_<Q>_<FY>:`, move both the upd file and its `intake/upd_<Q>_<FY>/` folder to
+  `intake/done/`, and set the upd file `status: migrated`.
+- Move processed folders to `intake/done/<date>/` (or `intake/done/upd_<Q>_<FY>/`).
 - Show `git status` and a short diff summary: new tasks (id, title), appended tasks (what was
   added), profile and resume changes, featured set.
 - Ask whether to commit and push. On a yes: one commit per logical change is fine, message
-  `Add <n> tasks and update <ids> from <date> intake`. A push deploys the public site.
+  `Add <n> tasks and update <ids> from <date> intake` (or `upd_<Q>_<FY>: ...`). A push deploys the public site.

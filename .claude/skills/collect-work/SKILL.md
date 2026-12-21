@@ -27,6 +27,13 @@ never be pushed (the repo and site are public).
 - **Window**: from the user. If none is given, start the day after the newest `intake/*/` folder
   (or `intake/done/*/`), else 60 days back. End is today.
 - **Who**: `git config --global user.email` and `user.name`. Ask if the history uses other identities.
+- **Seeded mode (optional)**: `--upd intake/upd_<Q>_<FY>.md`. When provided, read the upd file first:
+  use its `window` as the date window, and treat each stream as a seed (`target`, `gather_hints`, and
+  `said` as starting points). Write output to `intake/upd_<Q>_<FY>/` instead of `intake/<YYYY-MM-DD>/`
+  using the existing intake file format unchanged. **Writeup-only fallback**: if no machine sources are
+  available or they find nothing for a stream, write the intake file from the owner's writeup alone
+  with `confidence: low`, and put only the owner's stated numbers under `Private: metrics with context`
+  with source `owner writeup`. On finish, set the upd file front matter to `status: gathered`.
 
 ## Step 1: Read what the portfolio already has
 
