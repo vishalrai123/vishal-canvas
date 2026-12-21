@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { discipline, getAllTasks, getProfile, getRelated, getTask, leadMetric } from "@/lib/content";
 import { Footer } from "@/components/Footer";
+import { ProjectGallery } from "@/components/ProjectGallery";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getAllTasks().map((t) => ({ slug: t.meta.slug }));
@@ -29,6 +30,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const metric = leadMetric(task);
 
   const toc = [
+    task.meta.gallery.length > 0 && ["visuals", "Visuals"],
     s.overview && ["overview", "Overview"],
     s.problem && ["problem", "Problem"],
     s.objectives && ["objectives", "Objectives"],
@@ -120,6 +122,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   </ul>
                 </aside>
               )}
+
+              {task.meta.gallery.length > 0 && <ProjectGallery items={task.meta.gallery} />}
 
               {s.overview && (
                 <section id="overview" className="bento-tile scroll-mt-20 p-6 sm:p-7">

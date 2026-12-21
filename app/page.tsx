@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { discipline, getAllTasks, getDisciplines, getProfile, leadMetric } from "@/lib/content";
-import { RESUME_URL } from "@/lib/site";
+import { BASE_PATH, RESUME_URL } from "@/lib/site";
 import { ProjectsMatrix, type MatrixItem } from "@/components/ProjectsMatrix";
 
 function LabIcon({ id }: { id: string }) {
@@ -211,8 +211,17 @@ export default function Home() {
               href={`/work/${t.meta.slug}/`}
               className="bento-tile bento-tile-link group flex items-center gap-4 px-5 py-4"
             >
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-line bg-bg text-muted transition-colors group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-link">
-                <LabIcon id={t.meta.taskId} />
+              <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-bg text-muted transition-colors group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-link">
+                {t.meta.cover ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={`${BASE_PATH}${t.meta.cover}`}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <LabIcon id={t.meta.taskId} />
+                )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-ink transition-colors group-hover:text-link">{shortName}</p>

@@ -42,6 +42,7 @@ const FrontMatter = z.object({
   confidential: z.boolean().default(false),
   links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
   cover: z.string().optional(),
+  gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),
 });
 
 const norm = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
@@ -152,6 +153,7 @@ export function parseTask(raw: string, file: string): Parsed {
       confidential: f.confidential,
       links: f.links,
       cover: f.cover,
+      gallery: f.gallery,
     },
     sections: {
       overview: html(1),

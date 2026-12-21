@@ -6,6 +6,7 @@ import { getAllTasks, getProfile } from "@/lib/content";
 import { RESUME_URL, SCENES, SITE_URL } from "@/lib/site";
 import { CommandPalette, PaletteSearchBar, type Command } from "@/components/CommandPalette";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SectionLink } from "@/components/SectionLink";
 
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
@@ -68,12 +69,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             <div className="flex shrink-0 items-center gap-2">
               <ThemeToggle />
-              <Link
-                href="/#experience"
-                className="hidden h-9 items-center rounded-[9px] border border-line bg-surface px-3.5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2 md:inline-flex"
-              >
-                Experience
-              </Link>
+              <SectionLink
+                id="experience"
+                label="Experience"
+                className="inline-flex h-9 items-center rounded-[9px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2 sm:px-3.5 sm:text-sm"
+              />
               <a
                 href={RESUME_URL}
                 className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-accent px-3.5 text-sm font-medium text-accent-ink transition-all hover:brightness-110"

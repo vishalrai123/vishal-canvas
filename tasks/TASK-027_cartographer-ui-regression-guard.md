@@ -11,6 +11,20 @@ links:
     url: https://github.com/vishalrai123/Cartographer
   - label: Docs
     url: https://vishalrai123.github.io/Cartographer/
+cover: /projects/cartographer/logo.png
+gallery:
+  - src: /projects/cartographer/architecture.svg
+    alt: Cartographer system architecture diagram
+    caption: "System architecture: mapping engine, reverse import-graph scoping, turn-end hooks, and shared CI check engine."
+  - src: /projects/cartographer/workflow.svg
+    alt: Cartographer map, guard, and gate workflows
+    caption: "Core workflows: /map baseline capture, /guard planned redesigns, and automatic end-of-turn regression gating."
+  - src: /projects/cartographer/turn-sequence.svg
+    alt: Sequence diagram of one AI agent turn checked end to end
+    caption: "End-to-end sequence for one agent turn: edit tracking, reverse import-graph scope, contract check, and compact delta return."
+  - src: /projects/cartographer/token-savings.svg
+    alt: Token savings comparison chart
+    caption: "Verification context comparison: screenshots (~7,200 tokens), raw Playwright (~1,970), delta (~420), and pass notice (~15)."
 one_line_summary: "Built a zero-dependency Claude Code and Antigravity plugin plus npm CLI that maps UI controls into Playwright contracts and gates every agent turn via a reverse import graph with one-line deltas."
 ---
 

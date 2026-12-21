@@ -18,6 +18,7 @@ export interface Task {
     confidential: boolean;
     links: { label: string; url: string }[];
     cover?: string;
+    gallery: { src: string; alt: string; caption?: string }[];
   };
   sections: {
     overview: Html | null;

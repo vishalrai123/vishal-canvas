@@ -6,6 +6,11 @@ tags: [python, fastapi, pywebview, ai-agents, gemini-live, voice, playwright, cl
 role: "Creator & Sole Developer"
 period: "Dec 2026"
 organization: "Personal Project"
+cover: /projects/aegis/logo.png
+gallery:
+  - src: /projects/aegis/logo.png
+    alt: AEGIS desktop voice orchestrator emblem
+    caption: "AEGIS emblem — local Windows FastAPI daemon and floating PyWebView companion for voice-driven Claude CLI orchestration."
 one_line_summary: "Built a local Windows daemon and floating voice-enabled desktop widget to queue, monitor, and approve parallel Claude CLI tasks with live Gemini voice, offline fallback, and browser automation."
 ---
 

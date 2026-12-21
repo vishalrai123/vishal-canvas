@@ -9,6 +9,28 @@ organization: "Personal Project"
 links:
   - label: Live App
     url: https://stakewake.vercel.app/
+  - label: Notion Docs
+    url: https://bald-moss-cab.notion.site/StakeWake-Documentation-4375618626ef815cb0f6d0ca02fc701f
+cover: /projects/stakewake/icon.png
+gallery:
+  - src: /projects/stakewake/01-today-brief.png
+    alt: StakeWake Today brief with Trigger Horizon radar and action queue (synthetic data)
+    caption: "Today Brief: Trigger Horizon radar, prioritized Risks/Opportunities/Watch action queue, and directional wake ladders (synthetic NSE data)."
+  - src: /projects/stakewake/02-concentration-mix.png
+    alt: StakeWake concentration guardrails and allocation mix (synthetic data)
+    caption: "Concentration & Guardrails: single-stock (15%) and sector (30%) cap meters with allocation breakdown (synthetic NSE data)."
+  - src: /projects/stakewake/03-stock-detail-modal.png
+    alt: StakeWake slide-over stock detail drawer (synthetic data)
+    caption: "Stock Detail Drawer: price vs 50/200-DMA, stop-loss and 52-week peak ruler, RSI-14 gauge, and flag definitions (synthetic NSE data)."
+  - src: /projects/stakewake/04-holdings-health.png
+    alt: StakeWake holdings health squarified treemap (synthetic data)
+    caption: "Holdings Health: squarified weight-by-day-move treemap, status filters, and 200-DMA indicators (synthetic NSE data)."
+  - src: /projects/stakewake/05-ideas-screener.png
+    alt: StakeWake ideas screener with 2R risk-reward bars (synthetic data)
+    caption: "Ideas Screener: Breakout, Pullback, and RS-Leader lenses with visual 2R risk-to-reward bars (synthetic NSE data)."
+  - src: /projects/stakewake/06-history-trajectory.png
+    alt: StakeWake portfolio history trajectory chart (synthetic data)
+    caption: "History Trajectory: dual-axis equity vs signal chart, session sentiment heatmap, and audit strip (synthetic NSE data)."
 one_line_summary: "Built a PC-independent Indian equity portfolio co-pilot using Next.js on Vercel, GitHub Actions, Python, Gemini, Google Sheets, and Apps Script for morning risk/opportunity briefs and live dashboards."
 ---
 
@@ -89,4 +111,4 @@ Managing an Indian equity portfolio manually across broker apps, news feeds, and
 
 ## 10. Full Task Summary
 
-I built StakeWake to replace manual pre-market portfolio checks with a PC-independent, read-only co-pilot for Indian equities. Every weekday before the NSE opening bell, GitHub Actions runs a Python pipeline that pulls 13-month price data with exchange fallback, gathers RSS and Gemini-summarized news, computes deterministic technical levels and portfolio guardrails, writes results to Google Sheets, and sends a styled HTML morning digest with one-tap broker sync via Google Apps Script. A responsive Next.js dashboard on Vercel reads the sheet directly in the signed-in browser using Google OAuth, presenting a Trigger Horizon radar, squarified holdings treemap, 2R setup screener, dual-axis Chart.js equity trajectory, and a slide-over stock detail drawer alongside a public synthetic-data showcase. The system keeps all credentials out of the repository and protects its UI with Cartographer Playwright contracts.
+I built StakeWake to replace manual pre-market portfolio checks with a PC-independent, read-only co-pilot for Indian equities. Every weekday before the NSE opening bell, GitHub Actions runs a Python pipeline that pulls 13-month price data with exchange fallback, gathers RSS and Gemini-summarized news, computes deterministic technical levels and portfolio guardrails, writes results to Google Sheets, and sends a styled HTML morning digest with one-tap broker sync via Google Apps Script. A responsive Next.js dashboard on Vercel reads the sheet directly in the signed-in browser using Google OAuth, presenting a Trigger Horizon radar, squarified holdings treemap, 2R setup screener, dual-axis Chart.js equity trajectory, and a slide-over stock detail drawer alongside a public synthetic-data showcase and full Notion documentation. The system keeps all credentials out of the repository and protects its UI with Cartographer Playwright contracts.

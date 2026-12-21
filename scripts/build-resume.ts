@@ -50,6 +50,7 @@ const r = matter(fs.readFileSync(path.resolve("resume/resume.md"), "utf8")).data
   skills: { area: string; items: string }[];
   roles: Role[];
   results: string[];
+  projects?: { name: string; short: string; long: string }[];
 };
 
 const linkText = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -65,6 +66,7 @@ function model(v: Variant) {
       groups: long ? (role.long ?? []) : role.short ? [{ group: "", bullets: role.short }] : [],
     })),
     results: long ? r.results : [],
+    projects: (r.projects ?? []).map((pr) => ({ name: pr.name, text: long ? pr.long : pr.short })),
     education: long ? p.education : p.education.slice(0, 1),
   };
 }
@@ -81,18 +83,18 @@ function html(v: Variant) {
   const m = model(v);
   const tight = v === "resume";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(p.name)} - ${tight ? "Resume" : "CV"}</title><style>
-@page { size: A4; margin: ${tight ? "10mm 13mm" : "13mm 15mm"}; }
+@page { size: A4; margin: ${tight ? "8mm 11mm" : "10mm 13mm"}; }
 /* ligatures off: Calibri's fi/ft/ti glyphs extract as missing characters in ATS parsers */
 * { box-sizing: border-box; }
-body { margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-family: Calibri, Carlito, Arial, sans-serif; font-size: ${tight ? "10pt" : "10.5pt"}; line-height: ${tight ? 1.28 : 1.35}; color: #111; }
-h1 { margin: 0; font-size: 21pt; letter-spacing: .02em; color: #${NAVY}; }
-.title { margin: 2px 0 3px; font-size: 11pt; color: #333; }
+body { margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-family: Calibri, Carlito, Arial, sans-serif; font-size: ${tight ? "9pt" : "9.5pt"}; line-height: ${tight ? 1.2 : 1.26}; color: #111; }
+h1 { margin: 0; font-size: ${tight ? "19pt" : "20pt"}; letter-spacing: .02em; color: #${NAVY}; }
+.title { margin: 1px 0 2px; font-size: ${tight ? "10pt" : "10.5pt"}; color: #333; }
 .contact { margin: 0; color: #333; }
-h2 { margin: ${tight ? "8px" : "12px"} 0 3px; padding-bottom: 2px; font-size: 10.5pt; letter-spacing: .08em; text-transform: uppercase; color: #${NAVY}; border-bottom: 1px solid #9aa9bb; }
-h3 { margin: 6px 0 0; font-size: 10.5pt; }
+h2 { margin: ${tight ? "6px" : "9px"} 0 2.5px; padding-bottom: 1.5px; font-size: ${tight ? "9.5pt" : "10pt"}; letter-spacing: .08em; text-transform: uppercase; color: #${NAVY}; border-bottom: 1px solid #9aa9bb; }
+h3 { margin: ${tight ? "4px" : "5px"} 0 0; font-size: ${tight ? "9.5pt" : "10pt"}; }
 p { margin: 0; }
-ul { margin: 2px 0 0; padding-left: 15px; }
-li { margin: 0 0 ${tight ? "1.5px" : "2.5px"}; }
+ul { margin: 1.5px 0 0; padding-left: 14px; }
+li { margin: 0 0 ${tight ? "1px" : "1.8px"}; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nw { white-space: nowrap; }
 .muted { color: #333; }
@@ -125,6 +127,7 @@ ${role.groups.map((g) => `${g.group ? `<p class="group">${esc(g.group)}</p>` : "
   )
   .join("")}
 ${m.results.length ? `<h2>Key Results</h2><ul>${m.results.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+${m.projects.length ? `<h2>Personal Projects</h2><ul>${m.projects.map((pr) => `<li><b>${esc(pr.name)}:</b> ${esc(pr.text)}</li>`).join("")}</ul>` : ""}
 
 <h2>Education</h2>
 ${m.education.map((e) => `<div class="row"><p><b>${esc(e.degree)}</b>, ${esc(e.school)}</p><span class="muted">${esc(e.period)}</span></div>`).join("")}
@@ -136,9 +139,9 @@ ${m.education.map((e) => `<div class="row"><p><b>${esc(e.degree)}</b>, ${esc(e.s
 
 function docx(v: Variant) {
   const m = model(v);
-  const size = v === "resume" ? 20 : 21; // half-points
+  const size = v === "resume" ? 18 : 19; // half-points
   // sized to the four header lines (name, title, two contact lines) so all of them sit beside it
-  const photo = 80; // px
+  const photo = v === "resume" ? 72 : 76; // px
   const run = (text: string, o: { bold?: boolean; color?: string; size?: number } = {}) => new TextRun({ text, font: "Calibri", size, ...o });
   const heading = (text: string) =>
     new Paragraph({
@@ -182,12 +185,13 @@ function docx(v: Variant) {
       ...role.groups.flatMap((g) => [...(g.group ? [para([run(g.group, { bold: true })], 20)] : []), ...g.bullets.map(bullet)]),
     ]),
     ...(m.results.length ? [heading("Key Results"), ...m.results.map(bullet)] : []),
+    ...(m.projects.length ? [heading("Personal Projects"), ...m.projects.map((pr) => new Paragraph({ bullet: { level: 0 }, spacing: { after: 30 }, children: [run(`${pr.name}: `, { bold: true }), run(pr.text)] }))] : []),
     heading("Education"),
     ...m.education.map((e) => dated([run(e.degree, { bold: true }), run(`, ${e.school}`)], e.period)),
     heading("Languages"),
     para([run(p.languages.map((l) => `${l.name} (${l.level})`).join(", "))]),
   ];
-  const margin = v === "resume" ? 620 : 740; // twips
+  const margin = v === "resume" ? 500 : 620; // twips
   return new Document({
     creator: p.name,
     title: `${p.name} - ${v === "resume" ? "Resume" : "CV"}`,

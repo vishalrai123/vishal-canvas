@@ -88,6 +88,17 @@ results:
   - 60% less effort for a major Spring Boot upgrade, packaged as reusable skills for other teams.
   - Over 40% faster new AWS environment creation, and 60% faster lookalike environments.
   - 30% faster bulk report processing through distributed, highly available execution.
+
+projects:
+  - name: Cartographer (Open Source)
+    short: Zero-dependency Claude Code/Antigravity plugin and npm CLI mapping UI controls to Playwright contracts with reverse import-graph gating (~7,200 screenshot tokens cut to ~420 on failure, ~15 on pass).
+    long: Built a zero-dependency Claude Code and Google Antigravity plugin plus npm CLI (@vishalrai123/cartographer) that maps interactive UI controls into Playwright contracts and gates every agent turn via a reverse import graph with one-line deltas, redacted HAR replay, and shared CI checks (github.com/vishalrai123/Cartographer).
+  - name: StakeWake
+    short: Cloud-controlled, read-only Indian equity co-pilot (Next.js, Vercel, Python, GitHub Actions, Google Sheets, Apps Script, Gemini) delivering 07:17 IST email digests and live dashboards.
+    long: Built a PC-independent, read-only Indian equity portfolio co-pilot using Next.js on Vercel, Python, GitHub Actions, Google Sheets, Apps Script, and Gemini with OAuth client security, Trigger Horizon radar, squarified holdings treemap, 2R setup screener, and 07:17 IST digests (stakewake.vercel.app).
+  - name: AEGIS
+    short: Local Windows FastAPI daemon and floating voice-enabled widget orchestrating parallel Claude CLI tasks with Gemini Live voice, offline fallback, Playwright automation, and approval gates.
+    long: Built a local Windows FastAPI daemon and floating PyWebView HUD to queue, monitor, and approve parallel Claude CLI tasks using Gemini Live bidirectional voice (with offline push-to-talk fallback), persistent Playwright browser automation, and human-in-the-loop gates for irreversible actions.
 ---
 
 Rendered by `npm run resume`. Edit the front matter above, then run the command. The 1-page resume is written to `public/resume/vishal-rai-resume.pdf` (linked from the site); all four files (PDF and DOCX of the resume and the 2-page CV) are kept in `resume/files/`.

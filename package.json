@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "gray-matter": "4.0.3",
-    "next": "16.4.2",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "rehype-stringify": "10.0.1",
@@ -31,7 +31,7 @@
     "@types/react-dom": "^19",
     "docx": "9.13.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "tsx": "4.23.15",
     "typescript": "^5",

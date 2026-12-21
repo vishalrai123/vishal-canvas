@@ -8,7 +8,7 @@ location: Kolkata, West Bengal, India
 email: rai.vishal0801@gmail.com
 links:
   - label: LinkedIn
-    url: https://www.linkedin.com/in/vishal-rai-b0316422a/
+    url: https://www.linkedin.com/in/vishal-rai-swe/
   - label: GitHub
     url: https://github.com/vishalrai123
 stack: [Java, Spring Boot, React, AWS, Kubernetes, Docker, Jenkins, Python, MCP, Claude Code]
